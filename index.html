@@ -691,6 +691,8 @@ function start(d){
 }
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({cur:JSON.parse(JSON.stringify(cur))}));
 if(hot?.ready)hot.ready(start);else start(hot?.data??{});
+// Mitgelieferte Reisen einmalig übernehmen (nur in einer privat gebauten App vorhanden)
+if(HANDY&&!localStorage.getItem('packmit'))fetch('reisen.json').then(r=>r.ok?r.json():null).then(l=>{if(!Array.isArray(l))return;let n=0;for(const t of l)if(t?.id&&t.f&&t.w&&!trips[t.id]){trips[t.id]=mig(t);n++}localStorage.setItem('packmit','1');local();if(view==='home')home();if(n)toast(n===1?'Deine Reise wurde übernommen':n+' Reisen wurden übernommen')}).catch(()=>{});
 }
 window.Handy?.kalender(false);if(!window.Handy&&'serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{});
 </script>
