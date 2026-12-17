@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<title>Reise Packliste</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#a9dfe4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#134854" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Reise Packliste"><meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3fafa,#0d2229);--ink:light-dark(#12343f,#eef9fa);--mut:light-dark(#4a6771,#a9c6cd);--sun:light-dark(#a9dfe4,#134854);--field:light-dark(#fff,#102a32);--line:light-dark(#cfe2e5,#325560);--soft:light-dark(#e3f4f5,#1f4550);--case:#ff7d66;--on:light-dark(#0e5a6b,#ff9a85);--onink:light-dark(#fff,#12252b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 18px;font-weight:700}
+h2{font-size:24px;line-height:1.15;margin:0 0 14px}h3{font-size:16px;margin:0 0 8px;font-weight:600}p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:2px solid var(--line);background:var(--field);border-radius:12px;padding:8px 14px}
+input:not([type=checkbox]),select{width:100%;min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--field);padding:8px 12px;font-size:16px}
+label.f{display:block;font-weight:500;font-size:15px}label.f>*{margin-top:4px;font-weight:400}
+:focus-visible{outline:3px solid var(--case);outline-offset:2px}
+.main{background:var(--on);color:var(--onink);border-color:var(--on);font-weight:600}.main:disabled{opacity:.6;cursor:wait}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips [aria-pressed=true]{background:var(--on);color:var(--onink);border-color:var(--on);font-weight:500}
+.mut{color:var(--mut);font-size:15px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sun" viewBox="0 0 48 48"><circle cx="24" cy="24" r="10" fill="#ffd54a"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4" stroke="#ffd54a" stroke-width="4" stroke-linecap="round"/></symbol><symbol id="half" viewBox="0 0 48 48"><circle cx="18" cy="17" r="10" fill="#ffd54a"/><path d="M14 40a9 9 0 0 1 0-18 12 12 0 0 1 22-1 9.500 9.500 0 0 1 0 19z" fill="#fff"/></symbol><symbol id="rainy" viewBox="0 0 48 48"><path d="M13 30a9 9 0 0 1 0-18 12 12 0 0 1 22-1 9.500 9.500 0 0 1 0 19z" fill="#fff"/><path d="M15 35l-3 8M25 35l-3 8M35 35l-3 8" stroke="#bfe3ff" stroke-width="4" stroke-linecap="round"/></symbol><symbol id="snowy" viewBox="0 0 48 48"><path d="M13 30a9 9 0 0 1 0-18 12 12 0 0 1 22-1 9.500 9.500 0 0 1 0 19z" fill="#fff"/><g fill="#fff"><circle cx="14" cy="38" r="3"/><circle cx="25" cy="42" r="3"/><circle cx="35" cy="37" r="3"/></g></symbol><symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ik" viewBox="0 0 24 24"><path d="M9 6V2.8h6V6M8 21v1.5M16 21v1.5M9.5 10v7M14.500 10v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="4.500" y="6" width="15" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol><symbol id="it" viewBox="0 0 24 24"><path d="M8 10V8q0-3.500 4-3.500T16 8v2M8 10v9M16 10v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="2" y="10" width="20" height="9.500" rx="3.500" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol><symbol id="ix" viewBox="0 0 24 24"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ir" viewBox="0 0 24 24"><path d="M9.500 5V3.500q0-1.500 2.500-1.500t2.500 1.500V5M5 21.500V11q0-6 7-6t7 6v10.500zM8.500 21v-6h7v6M9 10.500h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<style>
+:root{--grip:light-dark(#12343f,#7fb3bf);--page:light-dark(#f3fafa,#0d2229);--card:light-dark(#fff,#15323b);--shade:0 1px 2px #12343f14,0 8px 24px #12343f12}
+body{background:var(--page)}h1{margin:0}
+#home{min-height:100vh;min-height:100svh;padding-top:0;background:linear-gradient(var(--sun) 0 300px,var(--page) 300px)}
+#hh{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:26px 0 20px}
+.lift{background:var(--card);border-radius:26px;box-shadow:var(--shade)}
+#next{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 32px;align-items:center;padding:clamp(20px,3vw,36px)}#next .big{font-size:clamp(38px,6vw,64px);font-weight:700;line-height:1;overflow-wrap:anywhere;margin:4px 0 8px}
+#next .cd{display:inline-block;background:#ffe0a0;color:#12343f;border-radius:99px;padding:4px 14px;font-weight:600;font-size:15px}#next .bar{margin:20px 0 6px}#next .main{margin-top:18px;padding:10px 24px}
+#home h2{margin:34px 0 14px}.tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.tag{position:relative}.tag .go{width:100%;height:100%;border:0;background:none;border-radius:26px;text-align:left;padding:20px 60px 20px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.tag b{display:block;font-size:28px;line-height:1.1;font-weight:700;overflow-wrap:anywhere}.tag small,#next small{display:block;font-size:15px;color:var(--mut);margin-top:6px}
+.bar{display:block;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;border-radius:5px;background:var(--case);transition:width .3s}
+.rmv{position:absolute;right:10px;top:10px;border:0;background:none;min-width:44px;padding:0 10px;font-size:20px;color:var(--mut)}.rmv.arm{background:#b3200f;color:#fff;font-size:15px}.old .tag{opacity:.75}
+#case{width:100%;max-height:300px;display:block}.fl{transition:height .35s,y .35s}
+#hr{display:grid;grid-template-columns:minmax(0,1fr) clamp(170px,24%,270px);gap:18px}#new{border:0;border-radius:26px;background:var(--case);color:#12343f;font-size:clamp(22px,2.600vw,30px);font-weight:700;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;box-shadow:var(--shade);padding:20px}#new svg{width:84px;height:84px}#new:hover{background:#ff8f7b}
+@media(max-width:940px){#next{grid-template-columns:minmax(0,1fr)}#next .art{order:-1}#next #case{max-height:190px}}
+@media(max-width:560px){#hr{grid-template-columns:minmax(0,1fr)}#new{order:-1;flex-direction:row;min-height:84px;font-size:24px}#new svg{width:48px;height:48px}}
+</style>
+<section class="band" id="home"><div class="in"><div id="hh"><h1>Meine Reisen</h1></div>
+<div id="hr"><div id="next" class="lift"><div id="nx"></div><div class="art" id="art1"><svg id="case" viewBox="20 0 470 360" role="img" aria-label="Dein Gepäck mit Packfortschritt">
+<defs><clipPath id="cp"><rect x="50" y="90" width="240" height="236" rx="30"/></clipPath><clipPath id="bp"><path d="M318 344V236q0-64 78-64t78 64v108q0 0-12 0H330q-12 0-12 0z"/></clipPath><clipPath id="tp"><rect x="6" y="236" width="208" height="110" rx="34"/></clipPath><linearGradient id="tl" x1="0" x2="1"><stop stop-color="#ffd684"/><stop offset="1" stop-color="#f2b750"/></linearGradient><linearGradient id="gl" x1="0" x2="1"><stop stop-color="#ff9a84"/><stop offset="1" stop-color="#f26a55"/></linearGradient><linearGradient id="bl" x1="0" x2="1"><stop stop-color="#3193a8"/><stop offset="1" stop-color="#14697e"/></linearGradient></defs>
+<g id="gk"><ellipse cx="170" cy="347" rx="128" ry="8" fill="#12343f" opacity=".2"/>
+<rect x="74" y="320" width="34" height="24" rx="9" fill="#12343f"/><rect x="232" y="320" width="34" height="24" rx="9" fill="#12343f"/>
+<path d="M122 92V28q0-14 14-14h68q14 0 14 14v64" fill="none" stroke="#8c86a8" stroke-width="11"/><rect x="116" y="8" width="108" height="20" rx="10" style="fill:var(--grip)"/>
+<g clip-path="url(#cp)"><rect x="50" y="90" width="240" height="236" fill="url(#gl)"/><rect id="fill" class="fl" x="50" y="326" width="240" height="0" fill="#c0443a"/>
+<path d="M84 90v236M118 90v236M222 90v236M256 90v236" stroke="#12343f" stroke-opacity=".16" stroke-width="9"/><path d="M86 90v236M120 90v236M224 90v236M258 90v236" stroke="#fff" stroke-opacity=".22" stroke-width="3"/><rect x="272" y="90" width="18" height="236" fill="#12343f" opacity=".16"/></g>
+<rect x="104" y="158" width="132" height="104" rx="18" fill="#fff"/>
+<g text-anchor="middle" font-family="Rubik,sans-serif" fill="#12343f"><text id="cn" x="170" y="208" font-weight="700" font-size="42">0</text><text id="ct" x="170" y="240" font-size="18">von 0</text></g>
+</g>
+<g id="gt"><ellipse cx="110" cy="347" rx="106" ry="8" fill="#12343f" opacity=".2"/><path d="M62 258v-26q0-34 48-34t48 34v26" fill="none" stroke="#12343f" style="stroke:var(--grip)" stroke-width="9"/>
+<g clip-path="url(#tp)"><rect x="6" y="236" width="208" height="110" fill="url(#tl)"/><rect id="fillt" class="fl" x="6" y="346" width="208" height="0" fill="#c4821c"/><path d="M62 236v110M158 236v110" stroke="#12343f" stroke-opacity=".45" stroke-width="9"/><path d="M30 250h160" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-dasharray="7 5"/><rect x="196" y="236" width="18" height="110" fill="#12343f" opacity=".18"/></g>
+<rect x="66" y="262" width="88" height="68" rx="14" fill="#fff"/><g text-anchor="middle" font-family="Rubik,sans-serif" fill="#12343f"><text id="cnt" x="110" y="297" font-weight="700" font-size="30">0</text><text id="ctt" x="110" y="319" font-size="16">von 0</text></g></g>
+<g id="gr"><ellipse cx="396" cy="347" rx="82" ry="8" fill="#12343f" opacity=".2"/><path d="M372 178v-16q0-16 24-16t24 16v16" fill="none" stroke="#12343f" style="stroke:var(--grip)" stroke-width="9"/>
+<g clip-path="url(#bp)"><rect x="318" y="172" width="156" height="172" fill="url(#bl)"/><rect id="fill2" class="fl" x="318" y="344" width="156" height="0" fill="#083f4d"/><rect x="460" y="172" width="14" height="172" fill="#12343f" opacity=".18"/><path d="M330 226q66-26 132 0" fill="none" stroke="#12343f" stroke-opacity=".35" stroke-width="5"/></g>
+<rect x="338" y="246" width="116" height="80" rx="16" fill="#fff"/><path d="M338 262q0-16 16-16h84q16 0 16 16" fill="none" stroke="#083f4d" stroke-width="5"/>
+<g text-anchor="middle" font-family="Rubik,sans-serif" fill="#12343f"><text id="cn2" x="396" y="288" font-weight="700" font-size="32">0</text><text id="ct2" x="396" y="312" font-size="17">von 0</text></g>
+</g>
+<g id="gtag"><path d="M218 62q34 6 40 30" fill="none" stroke="#12343f" stroke-width="3"/>
+<g transform="rotate(9 270 112)"><rect x="216" y="90" width="112" height="44" rx="9" fill="#fff" stroke="#12343f" stroke-width="3"/><circle cx="229" cy="112" r="4.5" fill="#12343f"/><text id="tag" x="278" y="118" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="600" font-size="16" fill="#12343f">Wohin?</text></g>
+</g>
+</svg></div></div><button id="new"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#fff"/><path d="M24 14v20M14 24h20" stroke="#12343f" stroke-width="4.500" stroke-linecap="round"/></svg><span>Neue Reise</span></button></div><div id="trl"></div></div></section>
+<div id="edit" hidden>
+<style>
+#top{background:var(--sun);padding-block:14px 18px}#trips{display:flex;justify-content:space-between;margin-bottom:8px}#trips button{background:none;border:0;padding:8px 4px;font-weight:500}
+#hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:16px;align-items:end}#ttl{overflow-wrap:anywhere}#tdate{margin:6px 0 12px;font-size:15px}#top .bar{background:light-dark(#12343f26,#ffffff26);max-width:420px}#pct{font-size:15px;margin-top:6px;font-weight:500}
+#art2 #case{width:clamp(130px,26vw,270px);max-height:170px}
+#nav{position:sticky;top:0;z-index:3;background:var(--page);padding-block:12px}#nav .in{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:light-dark(#cfeaed,#1a3d47);padding:4px;border-radius:16px;max-width:520px}#nav button{border:0;background:none;font-weight:600;border-radius:12px}#nav [aria-pressed=true]{background:light-dark(#fff,#ff9a85);color:#12343f;box-shadow:0 1px 4px #12343f30}
+#edit main{padding-top:8px}
+#plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}#plan>div{display:grid;gap:14px}
+.box{background:var(--card);border-radius:22px;box-shadow:var(--shade)}.pad{padding:20px}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.full{grid-column:1/-1}
+#pw{position:relative}#sug{position:absolute;z-index:4;left:0;right:0;top:calc(100% + 4px);margin:0;padding:6px;list-style:none;background:var(--field);border-radius:14px;box-shadow:0 10px 30px #0006;max-height:320px;overflow-y:auto}
+#sug li{padding:9px 12px;min-height:44px;border-radius:10px;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}#sug li[aria-selected=true],#sug li:hover{background:var(--soft)}#sug span{color:var(--mut)}#sug .no{cursor:default;background:none}
+#sky{background:#1b7399;color:#fff;border-radius:18px;padding:18px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 16px;align-items:center;margin-top:16px}#sky.rainy{background:#47687a}#sky.snowy{background:#34748f}#sky>svg{width:64px;height:64px}#deg{font-size:32px;font-weight:700;line-height:1.1}#wtxt{font-size:15px;margin-top:4px}#src{font-size:14px}#src a{color:#fff;margin-right:12px;display:inline-block;padding:4px 0}
+#err{color:light-dark(#b3200f,#ffb3a3);font-weight:500;margin-top:10px}#man{margin-top:8px}#man summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:500;font-size:15px}#hand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+details.box>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 20px;border-radius:22px}details.box>summary::-webkit-details-marker{display:none}.box>summary span{flex:1}.box>summary b{display:block;font-size:18px;font-weight:600;line-height:1.3}.box>summary small{display:block;color:var(--mut);font-size:15px;line-height:1.35;margin-top:2px}
+summary>svg{width:26px;height:26px;flex:none;transition:transform .2s}details[open]>summary>svg{transform:rotate(180deg)}.bd{padding:2px 20px 22px;display:grid;gap:18px}.bd h3{color:var(--mut);font-size:15px;font-weight:500}.bd .chips+.chips{margin-top:8px}
+.evq{background:#ffe0a0;color:#12343f;border-radius:18px;padding:14px 16px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.evq>span{flex:1 1 200px}.evq b,.ev b{display:block;font-weight:600}.evq small,.ev small{display:block;font-size:14px;line-height:1.35}.evq button{background:#fff;color:#12343f;border-color:#12343f55;min-width:64px}.evq [aria-pressed=true]{background:#12343f;color:#fff;border-color:#12343f}.evq.done{background:var(--soft);color:var(--ink)}
+.ev{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line)}.ev label{flex:1;display:flex;gap:14px;align-items:center;min-height:50px;padding:6px 0;cursor:pointer}.ev input{width:24px;height:24px;margin:0;flex:none;accent-color:#0e6478}.ev small{color:var(--mut)}.ev button{border:0;background:none;width:40px;padding:0}#askp{max-width:640px}#askp:not(:empty){margin-bottom:16px}
+#topack{min-height:54px;font-size:17px}
+@media(max-width:760px){#plan{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band" id="top"><div class="in"><div id="trips"><button id="back">‹ Alle Reisen</button><button id="del">Löschen</button></div>
+<div id="hd"><div><h1 id="ttl">Neue Reise</h1><p id="tdate"></p><span class="bar" aria-hidden="true"><i id="pb"></i></span><p id="pct"></p></div><div id="art2"></div></div></div></header>
+<nav class="band" id="nav" aria-label="Bereich"><div class="in"><button id="t-plan">Planen</button><button id="t-pack">Packen</button></div></nav>
+<main class="band"><div class="in">
+<section id="plan"><div>
+<div class="box pad"><div class="g2"><div class="full" id="pw"><label class="f">Wohin?<input id="place" maxlength="80" autocomplete="off" placeholder="Ort eingeben, z. B. Zürich" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list"></label><ul id="sug" role="listbox" aria-label="Orte" hidden></ul></div>
+<label class="f">Hinreise<input id="from" type="date"></label>
+<label class="f">Rückreise<input id="to" type="date"></label></div>
+<p id="dur" class="mut" style="margin:8px 0 14px" role="status"></p>
+<button class="main" id="fetch" style="width:100%">Wetter holen</button>
+<p id="err" role="alert" hidden></p>
+<div id="sky"><svg viewBox="0 0 48 48" aria-hidden="true"><use id="wi" href="#sun"/></svg><div><p id="deg"></p><p id="wtxt"></p><p id="src"></p></div></div>
+<details id="man"><summary>Wetter von Hand ändern</summary><p class="mut" style="margin:0 0 12px">Nur nötig, wenn das Wetter nicht stimmt.</p><div class="chips" data-k="preset"></div>
+<div id="hand"><label class="f">Min. °C<input id="tmin" type="number" min="-40" max="45"></label><label class="f">Max. °C<input id="tmax" type="number" min="-40" max="50"></label><label class="f">Regen<select id="rain"><option value="0">wenig</option><option value="1">mittel</option><option value="2">viel</option></select></label></div></details></div>
+</div><div>
+<details class="box" id="a-cal" open><summary><span><b>Kalender und Feiertage</b><small id="s-cal"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chev"/></svg></summary><div class="bd"><div id="evl"></div>
+<form id="evf" class="g2"><label class="f full">Termin selbst eintragen<input id="evt" maxlength="60" autocomplete="off" placeholder="z. B. Hochzeit, Konzert, Wandern"></label><label class="f">Datum<input id="evd" type="date"></label><button style="align-self:end">Eintragen</button></form>
+<div><h3>Kalender laden</h3><p class="mut" id="cali" style="margin-bottom:10px"></p><div class="chips"><button id="icsb" type="button">Kalenderdatei wählen (.ics)</button><button id="icsx" type="button">Kalender entfernen</button></div><input id="icsf" type="file" multiple hidden></div></div></details>
+<details class="box" id="a-fer" open><summary><span><b>Art der Ferien</b><small id="s-fer"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chev"/></svg></summary><div class="bd"><div><h3>Was für Ferien?</h3><div class="chips" data-k="type"></div></div><div><h3>Mit wem?</h3><div class="chips" data-k="who"></div></div></div></details>
+<details class="box" id="a-act"><summary><span><b>Aktivitäten</b><small id="s-act"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chev"/></svg></summary><div class="bd"><div><div class="chips" data-k="acts"></div></div></div></details>
+<details class="box" id="a-rei"><summary><span><b>Gepäck und Anreise</b><small id="s-rei"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chev"/></svg></summary><div class="bd"><div><h3>Womit packst du? Du kannst mehrere wählen.</h3><div class="chips" data-k="bags"></div></div><div><h3>Wie reist du?</h3><div class="chips" data-k="go"></div></div><div><h3>Wo schläfst du?</h3><div class="chips" data-k="stay"></div><div class="chips" data-k="wash"></div></div></div></details>
+<details class="box" id="a-ich"><summary><span><b>Über dich</b><small id="s-ich"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chev"/></svg></summary><div class="bd"><div><h3>Geschlecht</h3><div class="chips" data-k="sex"></div><div class="chips" data-k="bh"></div></div><div id='per'><h3>Tage in den Ferien?</h3><div class="chips" data-k="per"></div><div style='display:grid;gap:12px;margin-top:12px'><div id="calc" class="g2"><label class="f full">Erster Tag der letzten Periode<input id="last" type="date"></label><label class="f">Zyklus (Tage)<input id="cyc" type="number" min="18" max="60"></label><label class="f">Dauer (Tage)<input id="plen" type="number" min="1" max="12"></label></div><p id='pres' class='mut'></p><div id='prod'><h3>Was benutzt du?</h3><div class="chips" data-k="prod"></div></div></div></div></div></details>
+<details class="box" id="a-need"><summary><span><b>Brauchst du auch</b><small id="s-need"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chev"/></svg></summary><div class="bd"><div><div class="chips" data-k="need"></div></div></div></details>
+<button class="main" id="topack">Zur Packliste</button>
+</div></section>
+<style>
+#bags{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;max-width:640px}#bags button{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 16px;border:0;border-radius:18px;background:var(--card);box-shadow:var(--shade)}#bags svg{width:36px;height:36px;flex:none}#bags b{display:block;font-size:18px;line-height:1.2}#bags small{font-size:14px}
+#bags [aria-pressed=true]{background:#c4432d;color:#fff}#bags #b-r[aria-pressed=true]{background:#0e6478}#bags #b-t[aria-pressed=true]{background:#8f5f00}
+@media(max-width:480px){#bags.n3 button{flex-direction:column;text-align:center;padding:12px 4px;gap:4px}#bags.n3 b{font-size:16px}}
+#tools{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}#tools button{border-radius:99px;font-size:15px;padding:6px 16px}#tools [aria-pressed=true]{background:var(--on);color:var(--onink);border-color:var(--on)}#hint{margin:0 0 16px}#hint svg{width:20px;height:20px;vertical-align:-4px}
+#list{columns:2;column-gap:18px;--c:#c4432d}#list.r{--c:#0e6478}#list.t{--c:#8f5f00}@media(max-width:760px){#list{columns:1}}
+.cat{break-inside:avoid;margin:0 0 16px;background:var(--card);border-radius:22px;box-shadow:var(--shade);overflow:hidden}.cat>button{width:100%;display:flex;align-items:center;gap:12px;border:0;background:none;text-align:left;padding:14px 18px;border-radius:22px}.cat>button b{flex:1;font-size:18px;font-weight:600}.cat>button>svg{width:22px;height:22px;transition:transform .2s;flex:none}.cat>button[aria-expanded=true]>svg{transform:rotate(180deg)}
+.ci{width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--c) 14%,var(--card));color:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,#fff));display:grid;place-items:center;flex:none}.ci svg{width:24px;height:24px}.num{font-size:15px;color:var(--mut)}
+.cat ul{list-style:none;margin:0;padding:0 18px 10px}.cat li{position:relative;overflow:hidden;border-top:1px solid var(--line);margin:0 -18px;touch-action:pan-y}.cat li.dr,.cat li.sl{background:#2f6f73}.cat li.dr::before,.cat li.sl::before{content:"Erledigt";position:absolute;right:20px;top:50%;transform:translateY(-50%);color:#fff;font-weight:600;opacity:.6}.cat li.rdy,.cat li.sl{background:#0e5a6b}.cat li.rdy::before,.cat li.sl::before{opacity:1}#list.done li.dr::before,#list.done li.sl::before{content:"Zurück"}
+.cat li.sl{transition:height .17s;border-top-color:transparent}.sw{position:relative;display:flex;align-items:center;gap:4px;padding:0 18px;background:var(--card);transition:transform .17s}.dr .sw{transition:none;user-select:none;-webkit-user-select:none}.cat li label{flex:1;display:flex;gap:14px;align-items:center;min-height:50px;padding:6px 0;cursor:pointer}.cat input[type=checkbox]{width:26px;height:26px;margin:0;flex:none;accent-color:var(--c)}
+.cat li small{display:block;color:var(--mut);font-size:14px;line-height:1.3}.cat li b{font-weight:500}.q{font-weight:600;min-width:34px;text-align:center;background:var(--soft);border-radius:10px;padding:4px 8px}
+.cat li button{border:0;background:none;padding:0;width:38px;flex:none}.step{display:flex;align-items:center}.step output{min-width:1.5em;text-align:center;font-weight:600}.cat li .step button{width:34px}.mv{display:grid;place-items:center}.mv svg{width:24px;height:24px}
+#add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;max-width:640px}#reset{border-radius:99px;font-size:15px}
+#toast button,#move button{background:none;border-color:currentColor}#move{flex-wrap:wrap}#move span{flex:1 0 100%}#toast{pointer-events:none}#toast button{pointer-events:auto}#toast,#move{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--on);color:var(--onink);border-radius:16px;padding:8px 10px 8px 18px;display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100vw - 32px);z-index:5}
+</style>
+<section id="pack" hidden>
+<div id="askp"></div>
+<div id="bags" role="group" aria-label="Gepäckstück"><button id="b-k" data-bag="k"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ik"/></svg><span><b>Koffer</b><small></small></span></button><button id="b-t" data-bag="t"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#it"/></svg><span><b>Tasche</b><small></small></span></button><button id="b-r" data-bag="r"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ir"/></svg><span><b>Rucksack</b><small></small></span></button></div>
+<div id="tools"><button id="editb" aria-pressed="false">Bearbeiten</button><button id="open" aria-pressed="false">Erledigt</button><button id="copy">Kopieren</button></div>
+<p class="mut" id="hint"></p>
+<div id="list"></div>
+<form id="add" class="box pad"><label class="f full"><span id="ownl">Eigenes hinzufügen</span><input id="own" maxlength="60" autocomplete="off" placeholder="z. B. Kopfkissen"></label><select id="owncat" aria-label="Kategorie"></select><button class="main">Hinzufügen</button></form>
+<p class="row" style="margin-top:16px"><button id="reset">Liste zurücksetzen</button><span class="mut" id="sync">Wird auf diesem Gerät gespeichert.</span></p>
+</section>
+</div></main>
+</div>
+<div id="move" role="dialog" aria-label="Verschieben" hidden></div>
+<div id="toast" role="status" hidden><span></span><button>Rückgängig</button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const num=s=>{const[a,b,c]=(s||'').split('-').map(Number);return a&&b&&c?Math.round(Date.UTC(a,b-1,c)/864e5):NaN};
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const nice=n=>new Date(n*864e5).toLocaleDateString('de-CH',{timeZone:'UTC',day:'numeric',month:'long'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const slug=s=>'i'+s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/[^a-z0-9]+/g,'_').slice(0,60);
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+const O={
+preset:[['heiss','Heiss'],['warm','Warm'],['mild','Mild'],['kalt','Kalt'],['eis','Schnee']],
+type:[['strand','Strand'],['stadt','Städtetrip'],['berge','Berge'],['ski','Ski / Snowboard'],['camping','Camping'],['well','Wellness'],['road','Roadtrip'],['besuch','Besuch']],
+who:[['allein','Alleine'],['partner','Partner/in'],['freunde','Freunde'],['familie','Familie']],
+acts:[['baden','Baden'],['schnorcheln','Schnorcheln'],['wandern','Wandern'],['ski','Ski'],['board','Snowboard'],['sight','Sightseeing'],['schick','Schick essen'],['party','Party'],['sport','Sport / Gym'],['fussball','Fussball'],['velo','Velo'],['sauna','Sauna / Spa'],['foto','Fotografieren'],['zelt','Zelten'],['lernen','Lernen / Arbeiten'],['lesen','Lesen']],
+go:[['hand','Flug, nur Handgepäck'],['flug','Flug mit Koffer'],['zug','Zug / Bus'],['auto','Auto']],
+stay:[['hotel','Hotel'],['whg','Ferienwohnung'],['hostel','Hostel'],['zelt','Zelt / Camper'],['privat','Bei jemandem']],
+bags:[['k','Koffer'],['t','Tasche'],['r','Rucksack']],
+wash:[['1','Ich kann dort waschen']],
+sex:[['w','Frau'],['m','Mann'],['d','Andere / keine Angabe']],
+bh:[['1','BHs einpacken']],
+per:[['nein','Nein'],['evtl','Vielleicht'],['ja','Ja'],['calc','Ausrechnen']],
+prod:[['tampon','Tampons'],['binde','Binden'],['cup','Cup'],['slip','Periodenunterwäsche']],
+need:[['karten','Kartenspiel'],['brett','Gesellschaftsspiel'],['ball','Ball'],['box','Lautsprecher'],['raetsel','Rätselheft'],['tagebuch','Tagebuch'],['snacks','Snacks'],['parfum','Parfüm'],['buch','Buch'],['sonne','Sonnenbrille'],['hut','Hut / Cap'],['kopf','Kopfhörer'],['kamera','Kamera'],['tab','Laptop / Tablet'],['uhr','Smartwatch'],['kons','Spielkonsole'],['schirm','Schirm'],['linsen','Kontaktlinsen'],['brille','Brille'],['medi','Medikamente'],['pille','Verhütung'],['make','Schminke'],['rasur','Rasur'],['haar','Haarstyling'],['schmuck','Schmuck']]};
+const WN={allein:['raetsel','tagebuch','pille'],partner:['karten','parfum','pille'],freunde:['karten','box','ball','pille'],familie:['brett','karten','ball','snacks']};
+const WD={allein:['raetsel'],partner:['karten'],freunde:['karten','box'],familie:['brett']};
+// Auswahl, die direkt einen Gegenstand der Liste ein- und ausschaltet: [Kategorie, Name, Anzahl]
+const IT={karten:[10,'Kartenspiel',1],brett:[10,'Gesellschaftsspiel',1],ball:[9,'Ball',1],box:[10,'Kleiner Lautsprecher',1],raetsel:[10,'Rätselheft und Stift'],tagebuch:[10,'Tagebuch'],snacks:[10,'Snacks'],parfum:[5,'Parfüm (kleine Flasche)',1],buch:[9,'Buch / E-Reader'],sonne:[3,'Sonnenbrille',1],hut:[3,'Sonnenhut / Cap',1],kopf:[7,'Kopfhörer'],kamera:[7,'Kamera, Akku, Speicherkarte'],tab:[7,'Laptop / Tablet und Ladegerät'],uhr:[7,'Smartwatch und Ladekabel'],kons:[7,'Spielkonsole und Ladekabel'],schirm:[3,'Schirm',1]};
+const EXTRA=[...new Set(Object.values(WN).flat())],vis=(f,x)=>!EXTRA.includes(x)||WN[f.who].includes(x);
+const MULTI=['acts','prod','need','bags'],BOOL=['wash','bh'];
+const TA={strand:['baden','lesen'],stadt:['sight'],berge:['wandern'],ski:['ski'],camping:['zelt','wandern'],well:['sauna','baden'],road:['sight'],besuch:[]};
+const PW={heiss:[21,32,0],warm:[14,24,0],mild:[8,16,1],kalt:[1,8,1],eis:[-8,0,1]};
+const CATS=['Kleider','Unterwäsche und Nacht','Schuhe','Accessoires','Für deine Tage','Bad und Pflege','Gesundheit','Elektronik','Dokumente und Geld','Aktivitäten','Für unterwegs','Eigenes','Wandern','Ski','Snowboard'];
+
+const fresh=()=>({id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),up:0,
+f:{place:'',from:plus(14),to:plus(21),type:'strand',who:'freunde',acts:['baden','lesen'],go:'auto',bags:['k','r'],stay:'hotel',wash:false,sex:'w',bh:true,per:'evtl',last:'',cyc:28,plen:5,prod:['tampon','binde'],need:[...WD.freunde],v:3},
+w:{tmin:14,tmax:24,rain:0,kind:'start'},ck:{},rm:{},q:{},own:[],bag:{}});
+let trips={},cur=fresh(),onlyOpen=false,items=[],db=null,uid=null,col=null,sample,busy=false,saving={},again={},undo=null,tt,msg='';
+
+const RS=new Set(['Sonnenbrille','Lippenpflege','Handcreme','Buch / E-Reader','Deine Medikamente','Brille','Ohrstöpsel / Schlafmaske','Kleiner Beutel für unterwegs','Schirm','1-Liter-Beutel, Flüssiges bis 100 ml','Unterlagen und Stifte','Karte offline speichern','Schmerzmittel, das du verträgst','Dünnes Jäckchen','Skipass'].map(slug));
+const KO=new Set(['Wäschesack','Vorhängeschloss','Kaffee, Salz, Abwaschmittel','Gastgeschenk','Gesellschaftsspiel'].map(slug));
+const isTrip=i=>RS.has(i.id)||[CATS[7],CATS[8],CATS[10]].includes(i.c)&&!KO.has(i.id);
+const GEAR=[2,9,12,13,14].map(i=>CATS[i]);
+// Fahrt und Kleines: Rucksack, sonst Tasche. Bei drei Gepäckstücken kommen Schuhe und Ausrüstung in die Tasche.
+function bagOf(t,i){const B=t.f.bags,h=x=>B.includes(x),m=t.bag?.[i.id];if(m&&h(m))return m;
+ if(isTrip(i))return h('r')?'r':h('t')?'t':'k';
+ if(B.length===3&&GEAR.includes(i.c))return't';return h('k')?'k':h('t')?'t':'r'}
+const BN={k:'Koffer',t:'Tasche',r:'Rucksack'},INTO={k:'in den Koffer',t:'in die Tasche',r:'in den Rucksack'},INN={k:'im Koffer',t:'in der Tasche',r:'im Rucksack'};let bag='k';
+
+/* ---------- Kalender und Feiertage ---------- */
+let cal=null;try{cal=JSON.parse(localStorage.getItem('packcal')||'null')}catch{}
+const tag=n=>new Date(n*864e5).toISOString().slice(0,10),utc=(y,m,d)=>Date.UTC(y,m-1,d)/864e5,wd=n=>(n+3)%7; // 0 = Montag
+const REGEL=[
+ {r:/hochzeit|heirat|trauung|wedding|polterabend/i,ask:1,it:[[10,'Geschenk']]},{r:/taufe|konfirmation|kommunion|firmung|jubiläum|abschlussfeier|diplomfeier|\bgala\b/i,ask:1,it:[[10,'Geschenk']]},
+ {r:/geburtstag|birthday|\bb-?day\b|geburi/i,ask:1,it:[[10,'Geschenk']]},{r:/konzert|concert|theater|musical|\boper\b|ballett/i,ask:1,it:[[8,'Eintrittskarten']]},
+ {r:/restaurant|dinner|abendessen|z'?nacht|nachtessen|apéro|apero|brunch|essen mit|essen bei/i,ask:1},{r:/weihnachtsessen|weihnachtsfeier|firmenfeier|firmenessen|bewerbung|vorstellungsgespräch|\bmeeting\b/i,ask:1},
+ {r:/party|\bclub\b|disco|festival/i,act:'party'},{r:/beerdigung|trauerfeier|abdankung/i,it:[[0,'Dunkle, schlichte Kleidung']]},
+ {r:/wander|hiking|bergtour/i,act:'wandern'},{r:/snowboard/i,act:'board'},{r:/\bski|skifahren|skitag/i,act:'ski'},{r:/schwimm|\bbaden|badi\b|hallenbad|\bstrand|\bpool|\bbeach/i,act:'baden'},{r:/schnorchel/i,act:'schnorcheln'},
+ {r:/fussball|football|soccer|\bmatch\b/i,act:'fussball'},{r:/training|workout|\bgym\b|fitness|joggen|yoga/i,act:'sport',no:/fussball|football/i},{r:/\bvelo|\bbike|biken/i,act:'velo'},{r:/sauna|\bspa\b|wellness|therme|thermal/i,act:'sauna'},
+ {r:/prüfung|lernen|\btest\b|\bschule|\btbz\b|hausaufgab/i,act:'lernen'},{r:/zelten|camping/i,act:'zelt'},{r:/museum|sightseeing|stadtführung|führung/i,act:'sight'}];
+const NAT={CH:'08-01 Bundesfeier',LI:'08-15 Staatsfeiertag',DE:'10-03 Tag der Deutschen Einheit',AT:'10-26 Nationalfeiertag',FR:'07-14 Nationalfeiertag',IT:'06-02 Tag der Republik',ES:'10-12 Nationalfeiertag',PT:'06-10 Portugal-Tag',GR:'03-25 Unabhängigkeitstag',HR:'05-30 Tag der Staatlichkeit',NL:'04-27 Königstag',BE:'07-21 Nationalfeiertag',LU:'06-23 Nationalfeiertag',SE:'06-06 Nationalfeiertag',NO:'05-17 Nationalfeiertag',FI:'12-06 Unabhängigkeitstag',IS:'06-17 Nationalfeiertag',IE:'03-17 St. Patrick’s Day',PL:'11-11 Unabhängigkeitstag',CZ:'10-28 Staatsfeiertag',HU:'08-20 Nationalfeiertag',TR:'10-29 Tag der Republik',US:'07-04 Independence Day',CA:'07-01 Canada Day',MX:'09-16 Unabhängigkeitstag',AU:'01-26 Australia Day',AE:'12-02 Nationalfeiertag',MA:'07-30 Thronfest',BR:'09-07 Unabhängigkeitstag',IN:'01-26 Tag der Republik',ID:'08-17 Unabhängigkeitstag',VN:'09-02 Nationalfeiertag'};
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,m=Math.floor((a+11*h+22*l)/451),q=h+l-7*m+114;return utc(y,Math.floor(q/31),q%31+1)}
+function ortho(y){const d=(19*(y%19)+15)%30,e=(2*(y%4)+4*(y%7)-d+34)%7,q=d+e+114;return utc(y,Math.floor(q/31),q%31+1)+13}
+function ccOf(f){if(f.geo&&f.geo.p===f.place)return f.geo.cc;const[o,...l]=f.place.split(','),land=l.join(',').trim();return(ORTE.find(x=>land?x.l===land:x.k.includes(norm(o)))||{}).c||''}
+function feiertage(a,b,f){
+ const cc=ccOf(f),is=l=>l.split(' ').includes(cc),out=[],H=(id,t,s,e,g)=>{if(s<=b&&e>=a)out.push({id:'h_'+id,t,s,e,hol:1,gift:g})};
+ for(let y=+tag(a).slice(0,4)-1;y<=+tag(b).slice(0,4);y++){const E=easter(y),n=(m,d)=>utc(y,m,d);
+  H('wei'+y,'Weihnachten',n(12,24),n(12,26),1);H('sil'+y,'Silvester und Neujahr',n(12,31),utc(y+1,1,1));H('ost'+y,'Ostern',E-2,E+1);H('mai'+y,'Tag der Arbeit',n(5,1),n(5,1));H('auf'+y,'Auffahrt',E+39,E+39);H('pfi'+y,'Pfingsten',E+49,E+50);
+  if(f.who==='partner')H('val'+y,'Valentinstag',n(2,14),n(2,14));if(is('IT AT ES HR PL SE FI GR SK'))H('drei'+y,'Dreikönigstag',n(1,6),n(1,6));if(is('AT PT PL HR LI'))H('fro'+y,'Fronleichnam',E+60,E+60);
+  if(is('IT FR ES PT GR AT BE HR PL LU MC MT'))H('mar'+y,'Mariä Himmelfahrt',n(8,15),n(8,15));if(is('IT FR ES PT AT BE HR PL LU LI HU SI'))H('all'+y,'Allerheiligen',n(11,1),n(11,1));if(is('US CA GB IE'))H('hal'+y,'Halloween',n(10,31),n(10,31));
+  if(cc==='US'){const x=n(11,1),th=x+(3-wd(x)+7)%7+21;H('tha'+y,'Thanksgiving',th,th)}if(is('GR CY RS ME MK BG RO')){const o=ortho(y);if(o!==E)H('ort'+y,'Orthodoxe Ostern',o-2,o+1)}
+  if(NAT[cc]){const[d,...t]=NAT[cc].split(' '),[m,x]=d.split('-').map(Number);let z=n(m,x);if(cc==='NL'&&wd(z)===6)z--;H('nat'+y,t.join(' '),z,z)}}
+ const isl=is('TR EG MA TN AE QA OM JO SA ID MY BA XK AL SN'),chi=is('CN HK TW SG VN MY KR');
+ if((isl||chi)&&b-a<120)try{const F=c=>new Intl.DateTimeFormat('en-u-ca-'+c,{month:'numeric',day:'numeric',timeZone:'UTC'}),I=F('islamic-umalqura'),K=F('chinese'),p=(D,n)=>Object.fromEntries(D.formatToParts(new Date(n*864e5)).map(x=>[x.type,x.value]));
+  for(let n=a-3;n<=b;n++){if(isl){const q=p(I,n);if(q.day==='1'&&q.month==='10')H('zuc'+tag(n).slice(0,4),'Zuckerfest (Datum ungefähr)',n,n+2);if(q.day==='10'&&q.month==='12')H('opf'+tag(n).slice(0,4),'Opferfest (Datum ungefähr)',n,n+3)}if(chi){const q=p(K,n);if(q.day==='1'&&q.month==='1')H('chi'+tag(n).slice(0,4),cc==='VN'?'Tet-Fest':'Mond-Neujahr',n,n+2)}}}catch{}
+ return out.sort((x,y)=>x.s-y.s)}
+// Kalenderdatei lesen
+function ics(txt){
+ const out=[],ex={};let e=null,al=0;const T=(v,p)=>{const m=v.match(/^(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d)(\d\d)?(Z)?)?/);if(!m)return null;if(m[7]){const d=new Date(Date.UTC(m[1],m[2]-1,m[3],m[4],m[5]));return{d:iso(d),h:pad(d.getHours())+':'+pad(d.getMinutes())}}return{d:m[1]+'-'+m[2]+'-'+m[3],h:m[4]?m[4]+':'+m[5]:''}};
+ for(const l of txt.replace(/^\uFEFF/,'').replace(/\r?\n[ \t]/g,'').split(/\r\n|\n|\r/)){
+  if(l==='BEGIN:VEVENT'){e={x:[]};continue}if(/^BEGIN:/.test(l)&&e){al++;continue}if(/^END:/.test(l)&&al){al--;continue}if(!e||al)continue;
+  if(l==='END:VEVENT'){if(e.s&&e.t&&!e.c)out.push(e);e=null;continue}
+  const m=l.match(/^([A-Za-z-]+)((?:;(?:"[^"]*"|[^":])*)?):(.*)$/);if(!m)continue;const k=m[1].toUpperCase(),v=m[3];
+  if(k==='SUMMARY')e.t=v.replace(/\\n/gi,' ').replace(/\\([,;\\])/g,'$1').trim().slice(0,80);else if(k==='UID')e.u=v;else if(k==='DTSTART')e.s=T(v);else if(k==='DTEND')e.e=T(v);else if(k==='STATUS')e.c=v==='CANCELLED';
+  else if(k==='EXDATE')v.split(',').forEach(z=>{const q=T(z);if(q)e.x.push(q.d)});else if(k==='RECURRENCE-ID'){const q=T(v);if(q)e.rid=q.d}
+  else if(k==='RRULE'){const q=Object.fromEntries(v.split(';').map(z=>z.split('=')));e.r={f:q.FREQ,i:Math.max(1,+q.INTERVAL||1)};if(+q.COUNT)e.r.c=+q.COUNT;if(q.UNTIL)e.r.u=T(q.UNTIL)?.d;if(q.BYDAY)e.r.d=q.BYDAY.split(',')}}
+ out.forEach(q=>{if(q.rid)(ex[q.u]??=[]).push(q.rid)});const now=num(iso(new Date()))-400;
+ return out.map((q,i)=>{const s=num(q.s.d);let z=q.e?num(q.e.d):s;if(q.e&&z>s&&(!q.e.h||q.e.h==='00:00'))z--;if(!(z>=s))z=s;const key=(q.u||q.t)+q.s.d+(q.rid||'');let h=7;for(const c of key)h=(h*31+c.charCodeAt(0))>>>0;
+  return{id:'c_'+h.toString(36),t:q.t,s:tag(s),e:tag(z),h:q.s.h,...(q.r&&!q.rid?{r:q.r,x:[...q.x,...(ex[q.u]||[])]}:{})}}).filter(q=>!isNaN(num(q.s))&&(q.r?!q.r.u||num(q.r.u)>=now:num(q.e)>=now)).slice(0,5000)}
+const DAYS=['MO','TU','WE','TH','FR','SA','SU'];
+// Erster Tag einer Wiederholung im Zeitraum, sonst null
+function occ(ev,a,b){
+ const s=num(ev.s),len=num(ev.e)-s,hit=n=>n<=b&&n+len>=a&&!(ev.x||[]).includes(tag(n));if(!ev.r)return hit(s)?s:null;
+ const{f,i,c,u,d}=ev.r,end=Math.min(b,u?num(u):1/0);let n=0;const D=new Date(s*864e5),Y=D.getUTCFullYear(),M=D.getUTCMonth(),G=D.getUTCDate();
+ for(let k=0;k<20000;k++){let L=[];
+  if(f==='DAILY')L=[s+k*i];else if(f==='WEEKLY'){const m=s-wd(s)+k*7*i;L=d?d.map(x=>m+DAYS.indexOf(x.slice(-2))).sort((x,y)=>x-y):[s+k*7*i]}
+  else if(f==='MONTHLY'){const z=new Date(Date.UTC(Y,M+k*i,1)),y=z.getUTCFullYear(),m=z.getUTCMonth(),fi=utc(y,m+1,1),la=Date.UTC(y,m+1,0)/864e5;if(d)L=d.map(x=>{const o=parseInt(x)||1,w=DAYS.indexOf(x.slice(-2));return o>0?fi+(w-wd(fi)+7)%7+7*(o-1):la-(wd(la)-w+7)%7+7*(o+1)}).filter(x=>x>=fi&&x<=la);else if(fi+G-1<=la)L=[fi+G-1];else L=[];if(fi>end)return null}
+  else if(f==='YEARLY'){const q=utc(Y+k*i,M+1,G);if(new Date(q*864e5).getUTCDate()===G)L=[q];else if(q>end)return null}else return hit(s)?s:null;
+  for(const q of L){if(q<s)continue;if(q>end||c&&n>=c)return null;n++;if(hit(q))return q}}
+ return null}
+function planOf(t){
+ const f=t.f,a=num(f.from),b=num(f.to),out={list:[],acts:new Set(),ask:[],yes:[],it:[]};if(!(b>=a)||b-a>400)return out;
+ const hol=feiertage(a,b,f),seen=new Set(),ev=[...(t.ev||[]),...(cal?.ev||[])];
+ for(const h of hol)out.list.push({...h,on:1,ask:1,it:h.gift&&f.who!=='allein'?[[10,'Geschenke']]:[]});
+ for(const x of ev){const o=occ(x,a,b);if(o==null)continue;const k=x.t.toLowerCase()+o;if(seen.has(k))continue;seen.add(k);
+  if(hol.some(h=>h.s<=o&&h.e>=o)&&/^(weihnacht(en|stag)|heiligabend|heiliger abend|stephanstag|silvester|neujahr|ostern|ostersonntag|ostermontag|karfreitag|auffahrt|pfingst|christi himmelfahrt|tag der arbeit|bundesfeier|nationalfeiertag|1\. weihnachtstag|2\. weihnachtstag)/i.test(x.t)&&!/essen|feier\b|mit |bei /i.test(x.t))continue;
+  const R=REGEL.filter(q=>q.r.test(x.t)&&!q.no?.test(x.t)),reg=/DAILY|WEEKLY/.test(x.r?.f||''),man=x.id[0]==='m';
+  out.list.push({id:x.id,t:x.t,s:o,e:o+num(x.e)-num(x.s),h:x.h,man,reg,on:t.evs?.[x.id]??!reg,eff:R.length>0,ask:R.some(q=>q.ask),act:R.map(q=>q.act).filter(Boolean),it:R.flatMap(q=>q.it||[])})}
+ out.list.sort((x,y)=>x.s-y.s);
+ for(const x of out.list)if(x.on){(x.act||[]).forEach(q=>(f.off||[]).includes(q)||out.acts.add(q));out.it.push(...x.it.map(q=>[...q,x.t]));if(x.ask){const d=t.dress?.[x.id];if(d==='ja')out.yes.push(x);else if(!d)out.ask.push(x)}}
+ return out}
+const span=x=>{const M={day:'numeric',month:'long',timeZone:'UTC'},D=n=>new Date(n*864e5).toLocaleDateString('de-CH',M);return x.s===x.e?new Date(x.s*864e5).toLocaleDateString('de-CH',{weekday:'long',...M}):D(x.s)+' bis '+D(x.e)};
+const frage=(x,p,d)=>`<div class="evq${d?' done':''}"><span><b>${esc(x.t)}</b><small>${esc(span(x))}${x.h?', '+esc(x.h)+' Uhr':''}</small><small>Brauchst du schöne Kleidung?</small></span><div class="chips"><button type="button" id="${p}j-${esc(x.id)}" data-dress="ja" data-ev="${esc(x.id)}" aria-pressed="${d==='ja'}">Ja</button><button type="button" id="${p}n-${esc(x.id)}" data-dress="nein" data-ev="${esc(x.id)}" aria-pressed="${d==='nein'}">Nein</button></div></div>`;
+function drawCal(PL){
+ const L=PL.list,qs=L.filter(x=>x.on&&x.ask),ev=L.filter(x=>!x.hol),act=x=>[...x.act.map(q=>LB('acts',q)),...x.it.map(q=>q[1])].join(', ');
+ $('evl').innerHTML=qs.map(x=>frage(x,'f',cur.dress?.[x.id])).join('')+(ev.length?`<h3 style="margin-top:14px">Deine Termine in dieser Zeit</h3>`+ev.slice(0,40).map(x=>`<div class="ev"><label><input type="checkbox" id="o-${esc(x.id)}" data-on="${esc(x.id)}"${x.on?' checked':''}><span><b>${esc(x.t)}</b><small>${esc(span(x))}${x.h?', '+esc(x.h)+' Uhr':''}${x.reg?', regelmässig':''}${x.on&&act(x)?'. Dazu gepackt: '+esc(act(x)):''}</small></span></label>${x.man?`<button type="button" data-evx="${esc(x.id)}" aria-label="${esc(x.t)} entfernen">×</button>`:''}</div>`).join('')+(ev.length>40?`<p class="mut">und ${ev.length-40} weitere</p>`:''):qs.length?'':'<p class="mut">Keine Feiertage oder Termine in dieser Zeit.</p>');
+ $('askp').innerHTML=PL.ask.map(x=>frage(x,'p')).join('');
+ $('s-cal').textContent=[...L.filter(x=>x.hol).map(x=>x.t),ev.length?ev.length+(ev.length===1?' Termin':' Termine'):''].filter(Boolean).join(', ')||'Nichts in dieser Zeit';
+ $('cali').textContent=cal?cal.ev.length+' Termine geladen am '+new Date(cal.at).toLocaleDateString('de-CH')+'. Neue Termine siehst du erst, wenn du die Datei neu lädst.':'Lade deinen Kalender einmal als Datei, dann prüft die App jede Reise. Die Termine bleiben auf diesem Gerät.';$('icsx').hidden=!cal;
+ $('evd').min=cur.f.from;$('evd').max=cur.f.to}
+
+/* ---------- Regeln ---------- */
+function period(f,a,b){
+ if(f.sex==='m'||f.per==='nein')return{s:'nein',d:0};
+ const n=b-a+1;
+ if(f.per==='ja')return{s:'ja',d:Math.min(+f.plen||5,n)};
+ if(f.per==='evtl')return{s:'evtl',d:0};
+ const l=num(f.last),c=clamp(+f.cyc||28,18,60),p=clamp(+f.plen||5,1,12);
+ if(isNaN(l))return{s:'evtl',d:0,t:'Trag den ersten Tag der letzten Periode ein.'};
+ let hit=0,near=false,first;
+ for(let s=l+Math.max(0,Math.floor((a-l)/c)-1)*c;s<=b+3;s+=c){const o=Math.min(b,s+p-1)-Math.max(a,s)+1;if(o>0){hit+=o;first??=s}else if(s+p-1>=a-3){near=true;first??=s}}
+ return hit?{s:'ja',d:hit,t:'Wahrscheinlich ja, Beginn etwa am '+nice(first)+'.'}:near?{s:'evtl',d:0,t:'Knapp daneben, etwa am '+nice(first)+'. Nimm etwas für den Notfall mit.'}:{s:'nein',d:0,t:'Wahrscheinlich nicht.'};
+}
+function build(t){
+ const f=t.f,w=t.w,a=num(f.from),b=num(f.to),n=b>=a?b-a:0,d=n+1,hand=f.go==='hand',fly=hand||f.go==='flug';
+ const e=Math.min(d,f.wash?5:f.bags.join()==='r'?5:hand?6:12),PL=planOf(t),A=x=>f.acts.includes(x)||PL.acts.has(x),fein=PL.yes.length,SC=A('schick')||fein>0,N=x=>vis(f,x)&&f.need.includes(x),hi=+w.tmax,lo=+w.tmin,wet=+w.rain,out=[],fem=f.sex==='w',P=period(f,a,b>=a?b:a);
+ const add=(c,name,q,why)=>{const id=slug(name);if(q===0||out.some(i=>i.id===id))return;out.push({id,c,name,q:q||null,why:why||''})};
+ const C=CATS,up=x=>Math.max(1,Math.ceil(x)),max='bis '+hi+'°',min='bis '+lo+'°',snow=hi<=2||w.snow,W=A('ski')||A('board'),swim=A('baden')||A('schnorcheln')||A('sauna');
+ // Wandern, Ski, Snowboard
+ if(A('wandern')){const v=C[12];add(v,'Wanderschuhe',1,'vorher einlaufen');add(v,'Wandersocken (Paar)',clamp(up(e/2),2,5));add(v,'Wanderhosen',e>4?2:1,hi>=20?'lang oder zum Abzippen':'lang');add(v,'Funktionsshirts',clamp(up(e/2),2,4),'trocknen schnell');if(lo<15)add(v,'Fleecejacke',1,min);
+  add(v,'Wanderrucksack',1);add(v,'Regenhülle für den Rucksack',1);add(v,'Wanderstöcke');add(v,'Grosse Trinkflasche / Trinkblase',1,'1,5 bis 2 Liter');add(v,'Proviantdose',1);add(v,'Karte offline speichern');add(v,'Taschenlampe / Stirnlampe',1);add(v,'Kleines Erste-Hilfe-Set mit Rettungsdecke',1);if(!hand)add(v,'Sackmesser',1,fly?'nur in den Koffer':'');if(hi>=10)add(v,'Zeckenschutz');add(v,'Sitzunterlage',1);if(snow){add(v,'Gamaschen');add(v,'Schuhspikes',null,'Schnee und Eis')}}
+ if(W){const v=C[A('ski')?13:14],w2=A('ski')?'Ski':'Snowboard',q=clamp(up(e/2),2,4);
+  if(A('ski')){add(v,'Ski',null,'oder mieten');add(v,'Skistöcke',null,'oder mieten');add(v,'Skischuhe',null,'oder mieten');add(v,'Skischuhtasche',1)}
+  if(A('board')){const y=C[14];add(y,'Snowboard mit Bindung',1,'oder mieten');add(y,'Snowboardschuhe',null,'oder mieten');add(y,'Handgelenkschoner');add(y,'Schutzhose (Crashpants)',1);add(y,'Werkzeug für die Bindung',1)}
+  add(v,'Helm',1,'oder mieten');add(v,w2+'jacke',1);add(v,w2+'hose',1);add(v,w2+'brille',1);add(v,w2+'handschuhe',1);add(v,w2+'socken (Paar)',q);add(v,'Fleece / Zwischenschicht',up(e/4));add(v,'Halsschlauch',1);add(v,'Dünne Mütze für unter den Helm',1);add(v,'Rückenpanzer',1);add(v,'Handwärmer');add(v,'Skipass')}
+ // Kleider
+ if(hi>=20){add(C[0],fem?'T-Shirts / Tops':'T-Shirts',up(e*(hi>=27?1.1:.9)),max);
+  add(C[0],'Shorts',up(e/3),max);
+  add(C[0],'Lange Hosen',hi>=27?1:up(e/4),hi>=27?'für Abend und Reise':'');}
+ else{add(C[0],'T-Shirts',up(e/(hi>=12?2:3)));add(C[0],'Langarmshirts',up(e/2),max);add(C[0],'Lange Hosen',up(e/3)+(wet===2?1:0));}
+ if(lo<18)add(C[0],'Pullover / Hoodies',hi>=20?1:up(e/(hi<9?3:4)),'nachts '+min);else add(C[0],'Dünnes Jäckchen',1,fly?'für Abend und Flug':'für den Abend');
+ if(snow||hi<6)add(C[0],'Winterjacke',1,min);else if(hi<15)add(C[0],'Warme Jacke',1,max);else if(lo<14)add(C[0],'Leichte Jacke',1,min);
+ if(wet>0)add(C[0],'Regenjacke',1,wet===2?'viel Regen':'etwas Regen möglich');else if(A('wandern'))add(C[0],'Regenjacke',1,'zum Wandern immer dabei');
+ if(hi<5||W)add(C[0],'Thermo-Unterwäsche (Set)',up(e/4),min);
+ if(fein){add(C[0],'Schickes Outfit',Math.min(4,fein+(A('schick')||A('party')?1:0)),'für '+PL.yes.map(x=>x.t).join(', ').slice(0,70))}
+ if(A('schick')||A('party'))add(C[0],'Schickes Outfit',A('schick')&&A('party')&&n>2?2:1,'zum Ausgehen');
+ if(swim)add(C[0],f.sex==='m'?'Badehose':fem?'Bikini / Badeanzug':'Badesachen',n>2?2:1);
+ if(A('sport')||A('velo')||A('fussball'))add(C[0],'Sport-Outfits',up(Math.min(e/3,4)));
+ add(C[0],'Gemütliche Hose',1,'für Fahrt und Abend');
+ // Unterwäsche
+ const u=C[1];add(u,'Unterhosen',e+(P.s==='ja'?3:P.s==='evtl'?2:1),P.s==='ja'?'Reserve für deine Tage':'');
+ const move=A('sport')||A('wandern')||A('velo')||A('fussball')||W;
+ if(f.bh&&f.sex!=='m'){add(u,'BHs',clamp(Math.ceil(e/3)+1,2,5),'inkl. dem, den du trägst');if(move)add(u,'Sport-BHs',up(Math.min(e/3,3)));}
+ add(u,'Socken (Paar)',hi>=25&&!move?up(e/2):e+(hi<8||A('wandern')?1:0));
+ add(u,'Pyjama',up(e/6),lo<8&&f.stay==='zelt'?'warm, '+min:'');
+ // Schuhe
+ const s=C[2];add(s,'Bequeme Sneaker',1);if(hi>=22)add(s,'Sandalen',1,max);
+ if(swim||f.stay==='hostel'||f.stay==='zelt')add(s,'Flipflops',1,'Dusche und Bad');
+ if(snow)add(s,'Winterstiefel',1,'Schnee und Kälte');else if(wet===2)add(s,'Wasserdichte Schuhe',1,'viel Regen');
+ if(SC)add(s,'Schicke Schuhe',1);if(A('sport')||A('velo'))add(s,'Sportschuhe',1);if(A('fussball'))add(s,'Fussballschuhe',1);
+ // Accessoires
+ const x=C[3];if(hi>=18||W||A('wandern'))add(x,'Sonnenbrille',1);if(hi>=23||A('wandern')&&hi>=12)add(x,'Sonnenhut / Cap',1,max);
+ if(hi<10){add(x,'Mütze',1,max);add(x,'Schal',1);add(x,'Handschuhe',1)}if(wet>0)add(x,'Schirm',1);
+ add(x,'Kleine Tasche für vor Ort',1);if(hi<20||SC)add(x,'Gürtel',1);if(N('schmuck'))add(x,'Schmuck');if(A('party')||SC)add(x,'Kleine Ausgehtasche',1);if(fem||N('haar'))add(x,'Haargummis / Spangen');
+ // Tage
+ const p=C[4],pr=f.prod;if(P.s!=='nein'){const ja=P.s==='ja',D=P.d,both=pr.includes('tampon')&&pr.includes('binde');
+  if(pr.includes('tampon'))add(p,'Tampons',ja?D*(both?3:4):6,ja?'für '+D+(D===1?' Tag':' Tage'):'für den Notfall');
+  if(pr.includes('binde'))add(p,'Binden',ja?D*(both?2:4)+1:4,ja?'auch für die Nacht':'für den Notfall');
+  if(pr.includes('cup')){add(p,'Menstruationstasse',1);add(p,'Becher zum Auskochen',1)}
+  if(pr.includes('slip'))add(p,'Periodenunterwäsche',ja?clamp(D,2,5):2);
+  if(!pr.length)add(p,'Periodenprodukte');
+  if(ja){add(p,'Slipeinlagen',D+2);add(p,'Wärmepflaster',2);add(p,'Dunkle Unterhosen',2,'in der Gesamtzahl enthalten')}
+  add(p,'Schmerzmittel, das du verträgst');add(p,'Kleiner Beutel für unterwegs',1);
+  if(swim&&!pr.includes('tampon')&&!pr.includes('cup'))add(p,'Perioden-Badehose',1,'zum Baden')}
+ // Bad
+ const k=C[5];add(k,'Necessaire',1);add(k,'Zahnbürste');add(k,'Zahnpasta');add(k,'Deo');add(k,f.stay==='hotel'?'Shampoo (oft im Hotel vorhanden)':'Shampoo');add(k,'Duschgel');add(k,'Nagelschere und Pinzette');add(k,'Wattestäbchen');add(k,'Haarbürste / Kamm');add(k,'Gesichtspflege');
+ if(hi>=18||W||A('wandern')||A('baden'))add(k,'Sonnencreme',1,W?'UV im Schnee':'');if(hi>=24||A('baden'))add(k,'After Sun');add(k,'Lippenpflege');if(hi<8)add(k,'Handcreme',null,'kalte Luft');
+ if(N('make')){add(k,'Schminke');add(k,'Abschminkmittel und Pads')}if(N('rasur'))add(k,'Rasierer');if(N('haar'))add(k,'Haarstyling (Glätteisen, Produkte)');if(N('linsen')){add(k,'Kontaktlinsen',null,'für '+d+' Tage');add(k,'Linsenmittel und Behälter')}
+ if(f.stay!=='hotel')add(k,'Handtuch',1);if(hand)add(k,'1-Liter-Beutel, Flüssiges bis 100 ml',1,'Handgepäck');if(f.wash||(hand||f.bags.join()==='r')&&n>5)add(k,'Reisewaschmittel');
+ // Gesundheit
+ const h=C[6];add(h,'Pflaster und Blasenpflaster');add(h,'Reiseapotheke (Schmerzen, Magen, Allergie)');if(N('medi'))add(h,'Deine Medikamente',null,'für '+(d+3)+' Tage, mit Reserve'+(fly?', ins Handgepäck':''));if(N('pille'))add(h,'Verhütungsmittel');if(hi>=20||f.stay==='zelt')add(h,'Mückenschutz');if(N('brille')||N('linsen'))add(h,'Brille',1);if(f.stay==='hostel'||fly)add(h,'Ohrstöpsel / Schlafmaske');
+ // Technik
+ const c=C[7];add(c,'Handy');add(c,'Ladekabel und Stecker');if(f.go==='auto')add(c,'Ladekabel fürs Auto');add(c,'Powerbank',1,fly?'nur ins Handgepäck':'');add(c,'Kopfhörer');if(w.adapter)add(c,'Reiseadapter',1,w.plug?'Steckdosen Typ '+w.plug:'');if(A('foto'))add(c,'Kamera, Akku, Speicherkarte');if(A('lernen'))add(c,'Laptop / Tablet und Ladegerät');
+ // Dokumente
+ const g=C[8];add(g,'ID / Pass');add(g,'Portemonnaie mit Karte und Bargeld',null,w.money&&w.money!=='CHF'?'Währung '+w.money:'');add(g,'Krankenkassenkarte');if(f.go!=='auto')add(g,fly?'Bordkarte / Tickets':'Tickets und Halbtax / GA');if(f.stay!=='privat'&&f.stay!=='zelt')add(g,'Buchung der Unterkunft');if(f.go==='auto'){add(g,'Führerausweis',null,'falls du fährst')}if(f.who==='allein')add(g,'Notfallkontakt und Kopien der Dokumente');add(g,'Hausschlüssel');
+ // Aktivitäten
+ const z=C[9];if(A('baden')){add(z,'Badetuch',f.type==='strand'||f.stay!=='hotel'?1:0);add(z,'Wasserdichte Handyhülle',1);if(f.type==='strand')add(z,'Strandtasche',1)}
+ if(A('schnorcheln'))add(z,'Schnorchelset');
+ if(A('fussball')){add(z,'Ball',1);add(z,'Schienbeinschoner')}if(A('velo')){add(z,'Velohelm',1);add(z,'Flickzeug')}if(A('sauna'))add(z,'Saunatuch',1);if(A('sport'))add(z,'Sporttuch',1);if(A('lesen'))add(z,'Buch / E-Reader');if(A('lernen'))add(z,'Unterlagen und Stifte');
+ if(A('zelt')||f.stay==='zelt'){['Zelt','Schlafsack','Isomatte','Taschenlampe / Stirnlampe'].forEach(i=>add(z,i,1));add(z,'Kocher, Geschirr, Feuerzeug')}
+ // Unterwegs
+ const r=C[10];add(r,'Trinkflasche',1,fly?'leer durch die Kontrolle':'');add(r,'Snacks');add(r,'Wäschesack',1);add(r,'Taschentücher');if(n>0)add(r,'Nackenkissen',1);add(r,'Kaugummi / Bonbons');add(r,'Feuchttücher');add(r,'Handdesinfektion');add(r,'Reisetabletten',null,'falls dir schlecht wird');if(f.go==='auto'||f.go==='zug')add(r,'Kleine Decke',1);if(f.go==='auto')add(r,'Abfallsack fürs Auto');
+ if(f.stay==='hostel')add(r,'Vorhängeschloss',1);if(f.stay==='whg')add(r,'Kaffee, Salz, Abwaschmittel');if(f.stay==='privat')add(r,'Gastgeschenk',1);
+ for(const i in IT)if(N(i))add(C[IT[i][0]],IT[i][1],IT[i][2]);
+ (w.extra||[]).forEach(i=>add(CATS.includes(i.c)?i.c:C[3],i.name,null,i.why));
+ PL.it.forEach(([c,n,w])=>add(C[c],n,null,'für '+w));
+ t.own.forEach(i=>out.push({id:i.id,c:i.c,name:i.name,q:null,why:'',own:1}));
+ return{out:out.filter(i=>!t.rm[i.id]).map(i=>({...i,q:i.q?(t.q[i.id]||i.q):null,bag:bagOf(t,i)})),P,n,ok:b>=a,PL};
+}
+
+/* ---------- Anzeige ---------- */
+const wkey=f=>f.place.trim().toLowerCase()+'|'+f.from+'|'+f.to;
+const setv=(i,v)=>{const e=$(i);if(document.activeElement!==e&&e.value!==String(v))e.value=v};
+let PA=new Set();
+function chips(){document.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;if(!b.children.length)b.innerHTML=O[k].map(([v,l])=>`<button id="c-${k}-${v}" data-v="${v}">${l}</button>`).join('');
+ const f=cur.f;for(const c of b.children){const v=c.dataset.v;if(k==='need')c.hidden=!vis(f,v);c.setAttribute('aria-pressed',k==='need'&&IT[v]?items.some(i=>i.id===slug(IT[v][1])):k==='preset'?cur.w.preset===v:k==='acts'?f.acts.includes(v)||PA.has(v):MULTI.includes(k)?f[k].includes(v):BOOL.includes(k)?!!f[k]:f[k]===v)}})}
+function name(t){return t.f.place.trim()||'Neue Reise'}
+function when(f){const a=num(f.from),b=num(f.to);if(isNaN(a)||isNaN(b))return'Noch kein Datum';const D=(n,o)=>new Date(n*864e5).toLocaleDateString('de-CH',{timeZone:'UTC',day:'numeric',month:'long',...o}),y={year:'numeric'};
+ return a===b?D(a,y):(f.from.slice(0,7)===f.to.slice(0,7)?+f.from.slice(8)+'.':D(a,f.from.slice(0,4)===f.to.slice(0,4)?{}:y))+' bis '+D(b,y)}
+let view='home',ready=false,armId='',tab='plan',ed=false;const shutc=new Set();
+const CI=['M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3q-4 4-8 0z','M19 14.500A8 8 0 1 1 10 4.500a6.500 6.500 0 0 0 9 10z','M3 8v9h18v-2q0-3-5-4l-5-4-2 2q-3 1-6-1z','M2 9h20M3 9v3a4 4 0 0 0 8 0V9M13 9v3a4 4 0 0 0 8 0V9','M12 3q6 7 6 11a6 6 0 0 1-12 0q0-4 6-11z','M9 3h6M12 3v4M8 7h8q2 1 2 4v10H6V11q0-3 2-4zM6 14h12','M9 3h6v6h6v6h-6v6H9v-6H3V9h6z','M7 2h10v20H7zM10.500 18.500h3','M3 6h18v12H3zM3 10h18M6 15h5','M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3.500 9q8.500 5 17 0M12 3v18','M4 16v-4l2-6h12l2 6v4zM4 12h16M6 16v3M18 16v3','M12 3l2.700 6 6.300.600-4.800 4.300 1.400 6.300L12 17l-5.600 3.200 1.400-6.300L3 9.600 9.300 9z','M2 20 9 7l4 7 3-4 6 10z','M12 2v20M3.500 7l17 10M3.500 17l17-10','M6 3q3-2 5 1l8 13q2 3-1 4t-5-1L5 7q-1-2 1-4zM9 8l3-2M14 17l3-2'];
+const catIcon=c=>`<span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${CI[CATS.indexOf(c)]}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+const LB=(k,v)=>O[k].find(o=>o[0]===v)?.[1]||'';
+const sky=w=>w.snow||w.tmax<=2?'snowy':+w.rain===2?'rainy':+w.rain===1||w.tmax<12?'half':'sun';
+// Gepäck zeichnen, host: wo das Bild steht
+function art(t,its,host){
+ if($('case').parentNode!==$(host))$(host).append($('case'));const B=t.f.bags;
+ for(const[k,x,base,h]of[['k','',326,236],['t','t',346,110],['r','2',344,172]]){const l=its.filter(i=>i.bag===k),done=l.filter(i=>t.ck[i.id]).length,H=l.length?h*done/l.length:0;$('fill'+x).setAttribute('height',H);$('fill'+x).setAttribute('y',base-H);$('cn'+x).textContent=done;$('ct'+x).textContent='von '+l.length}
+ let X=0;for(const[k,x0,w]of[['k',34,268],['t',0,220],['r',308,176]]){const on=B.includes(k);$('g'+k).style.display=on?'':'none';if(on){$('g'+k).setAttribute('transform',`translate(${X-x0})`);X+=w}}
+ const[tx,ty]=B[0]==='k'?[-34,0]:B[0]==='t'?[-62,150]:[-118,96];$('gtag').setAttribute('transform',`translate(${tx} ${ty})`);const top=B[0]==='k'?0:130,wid=Math.max(X,B[0]==='t'?275:B[0]==='r'?225:300);$('case').setAttribute('viewBox',`0 ${top} ${wid} ${360-top}`);
+ const pl=t.f.place.split(',')[0].trim()||'Wohin?';$('tag').textContent=pl.length>9?pl.slice(0,8)+'…':pl;
+}
+function home(){
+ const now=num(iso(new Date())),act=document.activeElement?.id,L=Object.values(trips),old=t=>num(t.f.to)<now;
+ const card=t=>{const[o,...l]=t.f.place.split(','),it=build(t).out,d=it.filter(i=>t.ck[i.id]).length,a=num(t.f.from),land=l.join(',').trim(),in_=a-now;
+  return`<div class="tag lift"><button class="go" id="g-${esc(t.id)}" data-go="${esc(t.id)}"><span><b>${esc(o.trim()||'Ohne Ort')}</b><small>${esc((land?land+', ':'')+when(t.f))}</small></span><span><i class="bar" aria-hidden="true"><i style="width:${it.length?100*d/it.length:0}%"></i></i><small>${d} von ${it.length} eingepackt${in_>0?', noch '+in_+(in_===1?' Tag':' Tage'):''}</small></span></button><button class="rmv${armId===t.id?' arm':''}" id="x-${esc(t.id)}" data-x="${esc(t.id)}" aria-label="${esc(name(t))} löschen">${armId===t.id?'Löschen?':'×'}</button></div>`};
+ const up=L.filter(t=>!old(t)).sort((a,b)=>a.f.from>b.f.from?1:-1),past=L.filter(old).sort((a,b)=>a.f.from<b.f.from?1:-1);
+ const nx=up[0]||null,no=nx||fresh(),nit=build(no).out;art(no,nit,'art1');
+ if(nx){const[o,...l]=nx.f.place.split(','),d=nit.filter(i=>nx.ck[i.id]).length,in_=num(nx.f.from)-now,land=l.join(',').trim(),w=nx.w;
+  $('nx').innerHTML=`<span class="cd">${in_>1?'Noch '+in_+' Tage':in_===1?'Morgen geht es los':in_===0?'Heute geht es los':'Du bist unterwegs'}</span><p class="big">${esc(o.trim()||'Ohne Ort')}</p><small>${esc((land?land+', ':'')+when(nx.f))}</small>${w.kind==='start'?'':`<small>${+w.tmin}° bis ${+w.tmax}°</small>`}<span class="bar" aria-hidden="true"><i style="width:${nit.length?100*d/nit.length:0}%"></i></span><small>${d} von ${nit.length} eingepackt</small><button class="main" id="g-${esc(nx.id)}" data-go="${esc(nx.id)}">${d?'Weiter packen':'Öffnen'}</button>`}
+ else $('nx').innerHTML=`<p class="big" style="font-size:clamp(28px,4vw,40px)">${ready?'Wohin geht es?':'Reisen werden geladen …'}</p>${ready?'<p class="mut">Tippe auf «Neue Reise», gib Ort und Datum ein, und deine Packliste entsteht von selbst.</p>':''}`;
+ const del=t=>`<button class="rmv${armId===t.id?' arm':''}" id="x-${esc(t.id)}" data-x="${esc(t.id)}" aria-label="${esc(name(t))} löschen">${armId===t.id?'Löschen?':'×'}</button>`,rest=up.slice(1);if(nx)$('nx').insertAdjacentHTML('beforeend',del(nx));
+ $('trl').innerHTML=(rest.length?`<h2>Weitere Reisen</h2><div class="tags">${rest.map(card).join('')}</div>`:'')+(past.length?`<h2>Vergangene Reisen</h2><div class="tags old">${past.map(card).join('')}</div>`:'');
+ if(act&&document.activeElement?.id!==act)$(act)?.focus({preventScroll:true});
+}
+function route(v){view=v;$('home').hidden=v!=='home';$('edit').hidden=v!=='edit';$('toast').hidden=$('move').hidden=true;msg='';draw();scrollTo(0,0)}
+function go(v){route(v);try{const h=v==='edit'?'#reise':'#reisen';if(location.hash!==h)location.hash=h}catch{}}
+addEventListener('hashchange',()=>{const v=location.hash==='#reise'?'edit':'home';if(v!==view)route(v)});
+function draw(){
+ if(view==='home')return home();
+ const f=cur.f,w=cur.w,r=build(cur),act=document.activeElement?.id;items=r.out;PA=r.PL.acts;drawCal(r.PL);
+ for(const i of['place','from','to','last','cyc','plen'])setv(i,f[i]);for(const i of['tmin','tmax','rain'])setv(i,w[i]);chips();
+ $('ttl').textContent=f.place.split(',')[0].trim()||'Neue Reise';$('tdate').textContent=when(f);
+ $('dur').textContent=r.ok?(r.n?r.n+(r.n===1?' Nacht, ':' Nächte, ')+(r.n+1)+' Tage':'Tagesausflug'):'Die Rückreise muss nach der Hinreise sein.';
+ $('deg').textContent=w.tmin+'° bis '+w.tmax+'°';
+ const stale=w.key&&w.key!==wkey(f);
+ $('wtxt').textContent=stale?'Ort oder Datum hat geändert. Hol das Wetter neu.':w.kind==='start'?'Noch nicht abgefragt, das ist nur ein Startwert.':w.kind==='selbst'?'Von dir eingestellt.':(w.kind==='vorhersage'?'Vorhersage: ':'Typisch für diese Zeit: ')+(w.text||'');
+ {const k=sky(w);$('sky').className=k;$('wi').setAttribute('href','#'+k)}
+ $('src').replaceChildren(...(!stale&&w.src||[]).map(s=>{const a=document.createElement('a');a.href=s.url;a.target='_blank';a.rel='noopener';a.textContent=s.title;return a}));
+ $('err').hidden=!msg;if(msg.includes('selbst ein'))$('man').open=true;$('err').textContent=msg;
+ $('fetch').disabled=busy;$('fetch').textContent=busy?'Wetter wird gesucht …':'Wetter holen';
+ 
+ document.querySelector('[data-k=bh]').hidden=$('per').hidden=f.sex==='m';$('calc').hidden=f.per!=='calc';$('prod').hidden=r.P.s==='nein';$('pres').textContent=r.P.t||'';
+ const B=f.bags,two=B.length===2;if(!B.includes(bag))bag=B[0];
+ art(cur,items,'art2');
+ for(const k of'ktr'){const l=items.filter(i=>i.bag===k);$('b-'+k).hidden=!B.includes(k);$('b-'+k).setAttribute('aria-pressed',bag===k);$('b-'+k).querySelector('small').textContent=l.filter(i=>cur.ck[i.id]).length+' von '+l.length}
+ const dn=items.filter(i=>cur.ck[i.id]).length,tot=items.length;$('pb').style.width=(tot?100*dn/tot:0)+'%';$('pct').textContent=tot&&dn===tot?'Alles eingepackt':dn+' von '+tot+' eingepackt';$('topack').textContent='Zur Packliste ('+tot+' Sachen)';
+ const pk=tab==='pack';$('plan').hidden=pk;$('pack').hidden=!pk;$('t-plan').setAttribute('aria-pressed',!pk);$('t-pack').setAttribute('aria-pressed',pk);
+ const J=(k,l)=>O[k].filter(o=>l(o[0])).map(o=>o[1]).join(', ');
+ $('s-fer').textContent=LB('type',f.type)+', '+LB('who',f.who);$('s-act').textContent=J('acts',x=>f.acts.includes(x)||PA.has(x))||'Noch nichts gewählt';$('s-rei').textContent=[J('bags',x=>f.bags.includes(x)),LB('go',f.go),LB('stay',f.stay)].join(', ');$('s-ich').textContent=LB('sex',f.sex)+(f.sex==='m'?'':', Tage: '+({nein:'nein',evtl:'vielleicht',ja:'ja'})[r.P.s]);$('s-need').textContent=J('need',x=>vis(f,x)&&(IT[x]?items.some(i=>i.id===slug(IT[x][1])):f.need.includes(x)))||'Noch nichts gewählt';
+ const oth=B.filter(x=>x!==bag),to=two?oth[0]:'x',ic=`<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i${to}"/></svg>`,tripOnly=B.length>1&&bag===(B.includes('r')?'r':'t');$('list').className=bag;$('bags').className='n'+B.length;$('bags').hidden=$('askp').hidden=$('editb').hidden=$('add').hidden=onlyOpen;$('list').classList.toggle('done',onlyOpen);
+ $('editb').setAttribute('aria-pressed',ed);$('editb').textContent=ed?'Fertig':'Bearbeiten';$('hint').hidden=!ed&&!onlyOpen&&dn>2;$('hint').innerHTML=onlyOpen?'Nach links wischen oder Häkchen entfernen, dann kommt es zurück auf die Liste.':!ed?'Nach links wischen oder antippen, dann ist es erledigt.':'Anzahl ändern mit − und +, entfernen mit ×.'+(B.length<2?'':' Kein Platz mehr? Mit '+ic+' kommt etwas '+(two?INTO[to]:'in ein anderes Gepäckstück')+'.');$('ownl').textContent='Eigenes '+INTO[bag]+' hinzufügen';
+ $('open').setAttribute('aria-pressed',onlyOpen);$('open').textContent=onlyOpen?'‹ Zurück zur Liste':'Erledigt ('+items.filter(i=>cur.ck[i.id]).length+')';
+ $('list').innerHTML=(tripOnly?[7,8,10,12,13,14,0,1,2,3,4,5,6,9,11]:[12,13,14,0,1,2,3,4,5,6,7,8,9,10,11]).map(i=>CATS[i]).map(c=>{const al=items.filter(i=>i.c===c&&(onlyOpen||i.bag===bag)),li=al.filter(i=>!!cur.ck[i.id]===onlyOpen);if(!li.length)return'';
+  const cl=shutc.has(c),dn=al.filter(i=>cur.ck[i.id]).length;
+  return`<div class="cat"><button id="h-${slug(c)}" data-cat="${c}" aria-expanded="${!cl}">${catIcon(c)}<b>${c}</b><span class="num">${onlyOpen?li.length:dn+'/'+al.length}</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chev"/></svg></button>${cl?'':`<ul>${li.map(i=>{const n=esc(i.name),ok=cur.ck[i.id];return`<li data-li="${i.id}"><div class="sw"><label><input type="checkbox" id="k-${i.id}" data-ck="${i.id}"${ok?' checked':''}><span><b>${n}</b>${onlyOpen&&B.length>1?`<small>${BN[i.bag]}</small>`:i.why?`<small>${esc(i.why)}</small>`:''}</span></label>${!ed?i.q>1?`<span class="q">${i.q}</span>`:'':(i.q?`<span class="step"><button id="m-${i.id}" data-q="${i.id}" data-d="-1" aria-label="${n}: weniger">−</button><output>${i.q}</output><button id="p-${i.id}" data-q="${i.id}" data-d="1" aria-label="${n}: mehr">+</button></span>`:'')+(oth.length?`<button class="mv" id="v-${i.id}" data-mv="${i.id}" aria-label="${n} ${two?INTO[to]:'verschieben'}" title="${two?INTO[to]:'Verschieben'}">${ic}</button>`:'')+`<button class="x" data-rm="${i.id}" aria-label="${n} entfernen">×</button>`}</div></li>`}).join('')}</ul>`}</div>`}).join('')||`<p class="mut" style="margin-bottom:24px">${onlyOpen?'Noch nichts erledigt.':items.some(i=>i.bag===bag)?INN[bag][0].toUpperCase()+INN[bag].slice(1)+' ist alles eingepackt.':'Die Liste ist leer.'}</p>`;
+ if(act&&document.activeElement?.id!==act)$(act)?.focus({preventScroll:true});
+}
+
+const mig=t=>{const f=t.f;for(const m of[t.ck||{},t.rm||{}])if(m.ishorts_roecke){m.ishorts=1;delete m.ishorts_roecke}if(f.v!==3){f.need=[...new Set([...(f.need||[]).filter(x=>O.need.some(o=>o[0]===x)&&!EXTRA.includes(x)||x==='pille'),...(WD[f.who]||[])])];delete f.kids;delete f.baby;f.v=3}
+ f.bags??=['k','r'];
+ if(!t.bag){t.bag={};for(const[o,...n]of[['Handy und Ladekabel','Handy','Ladekabel und Stecker'],['Zahnbürste und Zahnpasta','Zahnbürste','Zahnpasta'],['Shampoo und Duschgel','Shampoo','Duschgel'],['Tagesrucksack / Tasche','Kleine Tasche für vor Ort'],['Laptop und Ladegerät','Laptop / Tablet und Ladegerät'],['Bankkarte und etwas Bargeld','Portemonnaie mit Karte und Bargeld'],['Führerausweis und Fahrzeugausweis','Führerausweis']])for(const m of[t.ck,t.rm])if(m[slug(o)])n.forEach(x=>m[slug(x)]=1);t.own.forEach(i=>{if(i.c==='Technik')i.c='Elektronik'})}return t};
+
+/* ---------- Speichern ---------- */
+function local(){try{localStorage.setItem('pack',JSON.stringify({trips,cur:cur.id}))}catch{}}
+let timer;
+function save(){cur.up=Date.now();cur.dirty=true;trips[cur.id]=cur;local();draw();clearTimeout(timer);timer=setTimeout(flush,700)}
+function flush(){for(const t of Object.values(trips))if(t.dirty)push(t.id)}
+async function push(id){
+ if(!col)return;if(saving[id]){again[id]=1;return}saving[id]=1;
+ const t=trips[id],up=t?.up;try{if(t){const{dirty,...d}=t;await col.doc(id).set(JSON.parse(JSON.stringify(d)));if(trips[id]?.up===up)delete trips[id].dirty;local();$('sync').textContent='Gespeichert'}}catch{$('sync').textContent='Nur auf diesem Gerät gespeichert'}
+ saving[id]=0;if(again[id]){again[id]=0;push(id)}
+}
+function merge(snap){
+ let ch=false;const seen={};for(const s of snap.docs){const d=JSON.parse(JSON.stringify(s.data()));if(!d?.f||!d.w)continue;mig(d);d.id=s.id;seen[d.id]=1;if(gone[d.id])continue;const l=trips[d.id];if(!l||(!l.dirty&&d.up>l.up)){trips[d.id]=d;ch=true;if(cur.id===d.id)cur=d}}
+ if(snap.metadata?.fromCache===false)for(const i in trips)if(!seen[i]&&!trips[i].dirty&&!saving[i]){delete trips[i];ch=true;if(cur.id===i){cur=fresh();if(view==='edit')setTimeout(()=>{go('home');toast('Diese Reise wurde auf einem anderen Gerät gelöscht')})}}
+ if(!ready&&(snap.metadata?.fromCache===false||snap.docs.length)){ready=true;ch=true}
+ if(ch){local();draw()}flush();
+}
+const gone={};
+async function cloud(){try{
+ const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]);uid=u&&await u.id();if(!d||!uid)return;db=d;col=db.collection('data/users/'+uid);
+ col.onSnapshot(merge,()=>{$('sync').textContent='Nur auf diesem Gerät gespeichert';ready=true;if(view==='home')home()});
+}catch{}}
+
+/* ---------- Wetter ---------- */
+const ERSATZ={'Cinque Terre':'Monterosso al Mare','Südtirol':'Bozen','Toskana':'Florenz','Apulien':'Bari','Gardasee':'Riva del Garda','Sizilien':'Catania','Sardinien':'Cagliari','Elba':'Portoferraio','Provence':'Avignon','Bretagne':'Rennes','Korsika':'Ajaccio','Disneyland Paris':'Chessy','Algarve':'Faro','Madeira':'Funchal','Azoren':'Ponta Delgada','Kappadokien':'Göreme','Lofoten':'Svolvær','Nordkap':'Honningsvåg','Lappland':'Rovaniemi','Komodo':'Labuan Bajo','Serengeti':'Arusha','Krüger-Nationalpark':'Skukuza','Garden Route':'Knysna','Grand Canyon':'Grand Canyon Village','Yosemite':'Yosemite Valley','Hohe Tatra':'Poprad','Balaton':'Siófok','Istrien':'Pula','Chalkidiki':'Polygyros','Plitvicer Seen':'Korenica','Kerala':'Kochi','Borneo':'Kota Kinabalu','Machu Picchu':'Aguas Calientes','Galápagos':'Puerto Ayora','Iguazú-Wasserfälle':'Foz do Iguaçu','Bali':'Denpasar','Lombok':'Mataram','Mallorca':'Palma','Menorca':'Mahón','Teneriffa':'Santa Cruz de Tenerife','Gran Canaria':'Las Palmas','Fuerteventura':'Puerto del Rosario','Lanzarote':'Arrecife','La Palma':'Santa Cruz de la Palma','Kreta':'Heraklion','Cornwall':'Truro','Isle of Skye':'Portree','Hawaii':'Honolulu','Maui':'Kahului','Malediven':'Malé','Mauritius':'Port Louis','La Réunion':'Saint-Denis','Guadeloupe':'Pointe-à-Pitre','Martinique':'Fort-de-France','Aruba':'Oranjestad','Curaçao':'Willemstad','Tahiti':'Papeete','Sylt':'Westerland','Rügen':'Bergen auf Rügen','Usedom':'Heringsdorf','Texel':'Den Burg','Bornholm':'Rønne','Okinawa':'Naha'};
+// Länder, in denen ein Schweizer Stecker meistens einen Adapter braucht
+const PLUG={G:'GB IE MT CY HK SG MY AE QA OM SA KE TZ SC MV GH',A:'US CA MX CU DO JM BS BB PA GT CO EC CR TW JP PE',I:'AU NZ FJ AR CN',N:'ZA',D:'NA LK IN'};
+const MONEY={EUR:'DE AT IT FR ES PT GR HR SI NL BE LU IE FI EE LV LT SK MT CY MC AD ME XK GP MQ RE BG',GBP:'GB',USD:'US EC',SEK:'SE',NOK:'NO',DKK:'DK',ISK:'IS',CZK:'CZ',PLN:'PL',HUF:'HU',RON:'RO',TRY:'TR',EGP:'EG',TND:'TN',MAD:'MA',AED:'AE',THB:'TH',VND:'VN',IDR:'ID',MYR:'MY',SGD:'SG',JPY:'JP',KRW:'KR',CNY:'CN',HKD:'HK',INR:'IN',AUD:'AU',NZD:'NZ',CAD:'CA',MXN:'MX',BRL:'BR',ZAR:'ZA',RSD:'RS',BAM:'BA',ALL:'AL',MKD:'MK',CHF:'CH LI'};
+const SCHENGEN='CH LI DE AT IT FR ES PT GR HR SI NL BE LU FI EE LV LT SK CZ PL HU MT MC AD SE NO DK IS BG RO'.split(' ');
+const by=(m,c)=>Object.keys(m).find(k=>m[k].split(' ').includes(c))||'';
+async function api(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw{code:r.status===429?'rate_limited':'http'};return await r.json()}finally{clearTimeout(t)}}
+async function geo(q,cc,n=1){const j=await api('https://geocoding-api.open-meteo.com/v1/search?language=de&format=json&count='+n+(cc?'&countryCode='+cc:'')+'&name='+encodeURIComponent(q.slice(0,60)));
+ const seen=new Set();return(j.results||[]).filter(x=>isFinite(x.latitude)&&isFinite(x.longitude)&&x.country_code).map(x=>{const dup=(j.results||[]).filter(y=>y.name===x.name&&y.country_code===x.country_code).length>1;let l=x.country;try{l=LAND.of(x.country_code)||l}catch{}return{n:(x.name+(dup&&x.admin1?' ('+x.admin1+')':'')).replace(/,/g,' '),l:l||x.country_code,cc:x.country_code,lat:x.latitude,lon:x.longitude}}).filter(x=>!seen.has(x.n+x.l)&&seen.add(x.n+x.l))}
+async function locate(f){if(f.geo?.p===f.place)return f.geo;const[o,...l]=f.place.split(','),land=l.join(',').trim(),e=ORTE.find(x=>x.n===o.trim()&&(!land||x.l===land)),cc=e?.c||ORTE.find(x=>x.l===land)?.c||'',q=(ERSATZ[o.trim()]||o).replace(/\(.*\)/,'').trim();
+ let g=(await geo(q,cc))[0];if(!g&&e)for(const al of e.k){g=(await geo(al,cc))[0];if(g)break}
+ return g&&{...g,p:land?f.place:g.n+', '+g.l}}
+const VARS='&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum&timezone=auto';
+async function klima(g,a,b){
+ const now=num(iso(new Date())),day=n=>new Date(n*864e5).toISOString().slice(0,10),at='?latitude='+g.lat+'&longitude='+g.lon+VARS;let days=[],soon=a-now<=13&&b>=now,end=b;
+ const take=j=>{const d=j.daily||{};(d.time||[]).forEach((_,i)=>{if(d.temperature_2m_max[i]!=null&&d.temperature_2m_min[i]!=null)days.push([d.temperature_2m_min[i],d.temperature_2m_max[i],d.precipitation_sum?.[i]||0,d.snowfall_sum?.[i]||0])})};
+ if(soon){end=Math.min(b,now+15);take(await api('https://api.open-meteo.com/v1/forecast'+at+'&start_date='+day(Math.max(a,now))+'&end_date='+day(end)))}
+ else{const back=(n,y)=>{const d=new Date(n*864e5);return Math.round(Date.UTC(d.getUTCFullYear()-y,d.getUTCMonth(),d.getUTCDate())/864e5)},ys=[];for(let y=0;ys.length<5;y++)if(back(b,y)<now-6)ys.push(y);
+  const rs=await Promise.allSettled(ys.map(y=>api('https://archive-api.open-meteo.com/v1/archive'+at+'&start_date='+day(back(a,y))+'&end_date='+day(back(b,y)))));rs.forEach(x=>x.status==='fulfilled'&&take(x.value));if(!days.length&&rs[0].reason)throw rs[0].reason}
+ if(!days.length)throw{code:'bad'};
+ const avg=i=>days.reduce((s,d)=>s+d[i],0)/days.length,wet=days.filter(d=>d[2]>=1).length/days.length,sn=avg(3)>=.5,n=b-a+1,rd=Math.round(wet*(soon?days.length:n)),of=soon?days.length:n;
+ return{tmin:avg(0),tmax:avg(1),rain:wet<.25?0:wet<.5?1:2,snow:sn,kind:soon?'vorhersage':'typisch',text:(rd?(sn?'Schnee oder Regen':'Regen')+' an etwa '+rd+' von '+of+(of===1?' Tag.':' Tagen.'):'Meist trocken.')+(soon&&end<b?' Die Vorhersage reicht nur bis am '+nice(end)+'.':soon?'':' Durchschnitt der letzten fünf Jahre.')}}
+function landExtra(c){const x=[];if(!SCHENGEN.includes(c))x.push({name:'Reisepass',c:CATS[8],why:'Einreiseregeln vorher prüfen'});if('TH KH LA ID LK IN NP VN'.split(' ').includes(c))x.push({name:'Tuch für Tempelbesuche',c:CATS[3],why:'Schultern und Knie bedecken'});if('EG MA TN AE QA OM JO SA'.split(' ').includes(c))x.push({name:'Leichte lange Kleidung',c:CATS[0],why:'für Moscheen und Altstadt'});return x}
+
+async function weather(){
+ const t=cur,f=t.f,a=num(f.from),b=num(f.to);msg='';shut();
+ const ex=find(f.place).find(x=>x.k.includes(norm(f.place)));if(ex&&!f.place.includes(',')){f.place=ex.n+', '+ex.l;$('place').value=f.place}
+ if(!f.place.trim()){msg='Trag zuerst einen Ort ein.';draw();$('place').focus();return}
+ if(!(b>=a)){msg='Prüf zuerst das Datum.';draw();return}
+ busy=true;draw();const key=wkey(f);
+ try{
+  const web=true,g=await locate({place:f.place.trim(),geo:f.geo}),v=g?{...await klima(g,a,b),place:g.p,plug:by(PLUG,g.cc),adapter:!!by(PLUG,g.cc),money:by(MONEY,g.cc),extra:landExtra(g.cc),src:[{title:'Wetterdaten: Open-Meteo',url:'https://open-meteo.com/'}]}:null;
+  if(!v||v.found===false){msg='Diesen Ort habe ich nicht gefunden. Schreib ihn genauer, z. B. mit Land.'}
+  else{const n1=Number(v.tmin),n2=Number(v.tmax);if(v.tmin==null||v.tmax==null||!isFinite(n1)||!isFinite(n2))throw{code:'bad'};
+   const S=(s,n)=>String(s??'').slice(0,n),T=trips[t.id]||t;let key2=key;if(wkey(T.f)===key&&!T.f.place.includes(',')&&v.place){T.f.place=S(v.place,80);if(cur.id===T.id)$('place').value=T.f.place;key2=wkey(T.f)}
+   T.w={tmin:Math.round(clamp(Math.min(n1,n2),-50,50)),tmax:Math.round(clamp(Math.max(n1,n2),-50,55)),rain:clamp(Math.round(+v.rain)||0,0,2),snow:v.snow===true,kind:v.kind==='vorhersage'&&web?'vorhersage':'typisch',text:S(v.text,220),plug:S(v.plug,20),adapter:v.adapter===true,money:S(v.money,5),key:key2,
+    extra:(Array.isArray(v.extra)?v.extra:[]).slice(0,4).filter(i=>i?.name).map(i=>({name:S(i.name,50),c:S(i.c,30),why:S(i.why,70)})),
+    src:web?(Array.isArray(v.src)?v.src:[]).filter(s=>/^https:\/\//.test(s?.url)).slice(0,3).map(s=>({title:S(s.title||s.url,50),url:S(s.url,500)})):[]};
+   T.up=Date.now();T.dirty=true;trips[T.id]=T;if(cur.id===T.id)cur=T;local();flush()}
+ }catch(e){msg=e?.code==='rate_limited'?'Zu viele Abfragen. Versuch es später nochmals oder stell das Wetter unten selbst ein.':'Das Wetter konnte nicht geladen werden. Prüf deine Internetverbindung oder stell es selbst ein.'}
+ busy=false;draw();
+}
+
+/* ---------- Bedienung ---------- */
+function toast(txt,fn){undo=fn;$('toast').hidden=false;$('toast').firstElementChild.textContent=txt;$('toast').lastElementChild.hidden=!fn;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)}
+$('toast').lastElementChild.onclick=()=>{undo?.();$('toast').hidden=true};
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=ev=>{const c=ev.target.closest('button');if(!c)return;const k=b.dataset.k,v=c.dataset.v,f=cur.f,vor=new Set(items.map(i=>i.id));
+ if(k==='preset'){const[a,d,r]=PW[v];cur.w={...cur.w,tmin:a,tmax:d,rain:r,snow:v==='eis',preset:v,kind:'selbst',key:'',src:[]};msg=''}
+ else if(k==='need'&&IT[v]){const id=slug(IT[v][1]);if(items.some(i=>i.id===id)){f.need=f.need.filter(x=>x!==v);if(build(cur).out.some(i=>i.id===id))cur.rm[id]=1}else{delete cur.rm[id];f.need=[...new Set([...f.need,v])]}}
+ else if(k==='bags'){const n=O.bags.map(o=>o[0]).filter(x=>x===v?!f.bags.includes(x):f.bags.includes(x));if(!n.length)return toast('Ein Gepäckstück brauchst du mindestens');f.bags=n}
+ else if(k==='acts'){const on=f.acts.includes(v)||PA.has(v);if(on){f.acts=f.acts.filter(x=>x!==v);if(PA.has(v))f.off=[...(f.off||[]),v]}else{f.off=(f.off||[]).filter(x=>x!==v);if(!planOf(cur).acts.has(v))f.acts=[...f.acts,v]}}
+ else if(MULTI.includes(k))f[k]=f[k].includes(v)?f[k].filter(x=>x!==v):[...f[k],v];
+ else if(BOOL.includes(k))f[k]=!f[k];
+ else{if(k==='type'&&v!==f.type){f.acts=[...new Set([...f.acts.filter(x=>!TA[f.type].includes(x)),...TA[v]])];if(v==='camping')f.stay='zelt';else if(f.type==='camping')f.stay='hotel'}if(k==='who'&&v!==f.who)f.need=[...new Set([...f.need.filter(x=>!WD[f.who].includes(x)),...WD[v]])];if(k==='sex'&&v!==f.sex)f.bh=v==='w';f[k]=v}
+ save();if(k==='acts'&&f.acts.includes(v)){const n=items.filter(i=>!vor.has(i.id)).length;if(n)toast(c.textContent+': '+n+(n===1?' Sache':' Sachen')+' neu auf der Liste')}});
+for(const i of['from','to','last','cyc','plen'])$(i).addEventListener('input',()=>{cur.f[i]=$(i).value;msg='';save()});
+for(const i of['tmin','tmax','rain'])$(i).addEventListener('input',()=>{const v=$(i).value;if(v===''||!isFinite(v))return;cur.w={...cur.w,[i]:+v,snow:false,preset:'',kind:'selbst',key:'',src:[]};save()});
+
+/* ---------- Orte ---------- */
+const LAND=new Intl.DisplayNames(['de-CH'],{type:'region'});
+const norm=s=>s.toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/([aou])e(?=[^aeiou]|$)/g,'$1').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const ORTE=`CH:Zürich,Genf=Genève=Geneva,Basel,Bern,Lausanne,Luzern=Lucerne,Lugano,Winterthur,St. Gallen=Sankt Gallen,Zug,Baar,Zermatt,Davos,St. Moritz=Sankt Moritz,Interlaken,Arosa,Grindelwald,Wengen,Mürren,Lauterbrunnen,Locarno,Ascona,Bellinzona,Montreux,Vevey,Verbier,Saas-Fee,Laax,Flims,Lenzerheide,Andermatt,Engelberg,Gstaad,Adelboden,Lenk,Kandersteg,Crans-Montana,Leukerbad,Bettmeralp,Riederalp,Scuol,Pontresina,Klosters,Samnaun,Savognin,Chur,Bad Ragaz,Flumserberg,Braunwald,Glarus,Rapperswil-Jona,Schaffhausen,Stein am Rhein,Appenzell,Thun,Spiez,Meiringen,Hasliberg,Sörenberg,Stoos,Schwyz,Brunnen,Weggis,Vitznau,Sion=Sitten,Brig,Visp,Nendaz,Villars-sur-Ollon,Neuenburg=Neuchâtel,Biel=Bienne,Freiburg=Fribourg,Solothurn,Aarau,Baden,Olten,Frauenfeld,Kreuzlingen,Rorschach,Uster,Hausen am Albis,Tenero,Melide,Disentis,Sedrun,Airolo,Sils Maria,Wildhaus,Les Diablerets,Delsberg=Delémont
+LI:Vaduz,Malbun
+DE:Berlin,München=Munich,Hamburg,Köln=Cologne,Frankfurt am Main,Stuttgart,Düsseldorf,Leipzig,Dresden,Nürnberg=Nuremberg,Freiburg im Breisgau,Konstanz,Heidelberg,Rust (Europa-Park)=Europa-Park=Europapark,Bremen,Hannover,Bonn,Mainz,Karlsruhe,Mannheim,Ulm,Augsburg,Regensburg,Lindau,Friedrichshafen,Garmisch-Partenkirchen,Oberstdorf,Füssen,Berchtesgaden,Baden-Baden,Titisee-Neustadt,Sylt,Rügen,Usedom,Norderney,Lübeck,Rostock,Kiel,Dortmund,Essen,Günzburg (Legoland)=Legoland,Würzburg,Weimar,Erfurt,Potsdam
+AT:Wien=Vienna,Salzburg,Innsbruck,Graz,Linz,Bregenz,Dornbirn,Klagenfurt,Villach,Ischgl,St. Anton am Arlberg=Sankt Anton,Lech,Sölden,Mayrhofen,Kitzbühel,Serfaus,Obergurgl,Seefeld in Tirol,Zell am See,Saalbach,Hallstatt,Bad Gastein,Schladming,Galtür
+IT:Rom=Roma=Rome,Mailand=Milano=Milan,Venedig=Venezia=Venice,Florenz=Firenze=Florence,Neapel=Napoli=Naples,Turin=Torino,Bologna,Verona,Genua=Genova,Pisa,Siena,Lucca,Como,Bergamo,Rimini,Riccione,Jesolo=Lido di Jesolo,Bibione,Caorle,Lignano Sabbiadoro,Cervia,Cesenatico,Viareggio,Livorno,Gardasee=Lago di Garda,Riva del Garda,Sirmione,Lazise,Peschiera del Garda,Cinque Terre,La Spezia,Sanremo,Alassio,Finale Ligure,Amalfi,Positano,Sorrent=Sorrento,Capri,Ischia,Bari,Lecce,Gallipoli,Polignano a Mare,Brindisi,Tropea,Palermo,Catania,Taormina,Syrakus=Siracusa,Cefalù,Sizilien=Sicilia,Sardinien=Sardegna,Olbia,Cagliari,Alghero,Villasimius,Elba,Toskana=Toscana,Apulien=Puglia,Bozen=Bolzano,Meran=Merano,Südtirol,Livigno,Cortina d'Ampezzo,Triest=Trieste,Padua=Padova,Parma,Ancona,Perugia,Domodossola,Stresa
+FR:Paris,Nizza=Nice,Marseille,Lyon,Bordeaux,Strassburg=Strasbourg,Colmar,Toulouse,Montpellier,Cannes,Antibes,Saint-Tropez,Fréjus,Saint-Raphaël,Avignon,Aix-en-Provence,Arles,Nîmes,Perpignan,Lille,Nantes,Rennes,Biarritz,Annecy,Chamonix,Grenoble,Val d'Isère,Tignes,Val Thorens,Les Deux Alpes,La Rochelle,Saint-Malo,Arcachon,Cap d'Agde,La Grande-Motte,Le Lavandou,Hyères,Menton,Korsika=Corse=Corsica,Ajaccio,Calvi,Bastia,Porto-Vecchio,Bonifacio,Disneyland Paris,Provence,Bretagne,Dijon,Mülhausen=Mulhouse
+MC:Monaco
+ES:Barcelona,Madrid,Valencia,Sevilla,Málaga,Granada,Bilbao,San Sebastián=Donostia,Alicante,Benidorm,Marbella,Torremolinos,Cádiz,Córdoba,Tarragona,Salou,Lloret de Mar,Roses,Sitges,Girona,Tossa de Mar,Empuriabrava,Dénia,Murcia,Almería,Toledo,Santiago de Compostela,Santander,Mallorca,Palma de Mallorca,Alcúdia,Cala Ratjada,El Arenal,Ibiza,Formentera,Menorca,Teneriffa=Tenerife,Gran Canaria,Maspalomas,Fuerteventura,Lanzarote,La Palma,Tarifa,Nerja
+AD:Andorra la Vella
+PT:Lissabon=Lisboa=Lisbon,Porto,Faro,Albufeira,Lagos,Portimão,Algarve,Sintra,Cascais,Nazaré,Ericeira,Peniche,Coimbra,Braga,Madeira,Funchal,Azoren=Açores=Azores,Ponta Delgada
+GR:Athen=Athina=Athens,Thessaloniki,Kreta=Crete,Heraklion,Chania,Rethymno,Santorin=Santorini,Mykonos,Rhodos=Rhodes,Kos,Korfu=Corfu,Zakynthos,Kefalonia,Naxos,Paros,Ios,Samos,Karpathos,Lefkada,Chalkidiki=Halkidiki,Skiathos,Milos,Patras,Kalamata
+HR:Dubrovnik,Split,Zagreb,Zadar,Pula,Rovinj,Poreč,Umag,Opatija,Rijeka,Krk,Rab,Cres,Pag,Novalja (Zrće)=Zrce,Hvar,Brač,Korčula,Makarska,Trogir,Šibenik,Istrien=Istria,Medulin,Plitvicer Seen
+SI:Ljubljana,Bled,Piran,Portorož,Bovec,Maribor
+BA:Sarajevo,Mostar,Banja Luka,Neum
+ME:Kotor,Budva,Podgorica,Tivat,Ulcinj
+AL:Tirana,Saranda,Ksamil,Vlora,Durrës,Himara
+MK:Skopje,Ohrid,Tetovo
+XK:Pristina=Prishtina,Prizren,Peja
+RS:Belgrad=Beograd=Belgrade,Novi Sad,Niš,Zlatibor
+BG:Sofia,Varna,Burgas,Sonnenstrand=Sunny Beach,Goldstrand,Nessebar,Plovdiv,Bansko
+RO:Bukarest=Bucuresti=Bucharest,Cluj-Napoca,Braşov=Brasov,Sibiu,Constanța,Timișoara
+HU:Budapest,Siófok,Balaton=Plattensee,Debrecen
+CZ:Prag=Praha=Prague,Brünn=Brno,Karlsbad=Karlovy Vary,Krumau=Český Krumlov
+SK:Bratislava,Košice,Hohe Tatra
+PL:Krakau=Kraków=Krakow,Warschau=Warszawa=Warsaw,Danzig=Gdańsk=Gdansk,Breslau=Wrocław,Posen=Poznań,Zakopane,Sopot
+NL:Amsterdam,Rotterdam,Den Haag=The Hague,Utrecht,Maastricht,Zandvoort,Scheveningen,Eindhoven,Texel,Renesse
+BE:Brüssel=Bruxelles=Brussels,Brügge=Bruges=Brugge,Antwerpen=Antwerp,Gent=Ghent,Ostende=Oostende
+LU:Luxemburg=Luxembourg
+GB:London,Edinburgh,Manchester,Liverpool,Birmingham,Glasgow,Bristol,Brighton,Oxford,Cambridge,Bath,York,Cardiff,Belfast,Bournemouth,Cornwall,Newcastle,Leeds,Inverness,Isle of Skye
+IE:Dublin,Galway,Cork,Killarney
+DK:Kopenhagen=København=Copenhagen,Aarhus,Billund (Legoland)=Billund,Odense,Bornholm
+SE:Stockholm,Göteborg=Gothenburg,Malmö,Kiruna,Uppsala,Åre
+NO:Oslo,Bergen,Tromsø=Tromso,Stavanger,Trondheim,Ålesund,Lofoten,Nordkap
+FI:Helsinki,Rovaniemi,Tampere,Turku,Levi,Lappland
+IS:Reykjavik,Akureyri,Vík
+FO:Tórshavn
+EE:Tallinn
+LV:Riga
+LT:Vilnius,Kaunas
+UA:Kiew=Kyiv,Lwiw=Lviv
+MT:Valletta,Sliema,St. Julian's,Gozo,Malta
+CY:Paphos,Larnaka,Limassol,Ayia Napa,Nikosia
+TR:Istanbul,Antalya,Alanya,Side,Belek,Kemer,Bodrum,Marmaris,Fethiye,Izmir,Kappadokien=Cappadocia,Göreme,Ankara,Dalaman,Kuşadası
+EG:Kairo=Cairo,Hurghada,Sharm el-Sheikh,Marsa Alam,El Gouna,Luxor,Assuan=Aswan,Dahab,Makadi Bay
+TN:Tunis,Djerba,Hammamet,Sousse,Monastir
+MA:Marrakesch=Marrakech,Agadir,Casablanca,Fès=Fez,Tanger,Essaouira,Rabat,Chefchaouen
+CV:Sal,Boa Vista
+AE:Dubai,Abu Dhabi,Sharjah,Ras Al Khaimah
+QA:Doha
+OM:Maskat=Muscat,Salalah
+JO:Amman,Petra,Akaba=Aqaba
+IL:Tel Aviv,Jerusalem,Eilat
+LB:Beirut
+SA:Riad=Riyadh,Dschidda=Jeddah,Mekka=Mecca
+GE:Tiflis=Tbilisi,Batumi
+TH:Bangkok,Phuket,Koh Samui,Krabi,Chiang Mai,Pattaya,Koh Phangan,Koh Tao,Koh Phi Phi,Koh Lanta,Khao Lak,Hua Hin,Koh Chang,Ayutthaya
+VN:Hanoi,Ho-Chi-Minh-Stadt=Saigon=Ho Chi Minh City,Da Nang,Hoi An,Nha Trang,Ha Long,Phu Quoc,Hue
+KH:Siem Reap,Phnom Penh
+LA:Luang Prabang,Vientiane
+ID:Bali,Ubud,Canggu,Seminyak,Uluwatu,Jakarta,Lombok,Gili Trawangan,Yogyakarta,Komodo
+MY:Kuala Lumpur,Langkawi,Penang,Borneo
+SG:Singapur=Singapore
+PH:Manila,Boracay,Palawan,El Nido,Cebu,Siargao
+JP:Tokio=Tokyo,Osaka,Kyoto,Hiroshima,Nara,Sapporo,Okinawa,Fukuoka,Hakone,Yokohama,Nagoya
+KR:Seoul,Busan,Jeju,Incheon
+CN:Peking=Beijing,Shanghai,Chengdu,Guangzhou,Shenzhen,Xi'an
+HK:Hongkong=Hong Kong
+TW:Taipeh=Taipei
+IN:Delhi=New Delhi,Mumbai,Goa,Jaipur,Agra,Bangalore,Kerala,Kochi
+NP:Kathmandu,Pokhara
+LK:Colombo,Kandy,Ella,Galle,Mirissa
+MV:Malé,Malediven=Maldives,Maafushi
+MU:Mauritius,Grand Baie,Port Louis
+SC:Mahé,La Digue,Praslin
+RE:La Réunion,Saint-Denis
+ZA:Kapstadt=Cape Town,Johannesburg,Durban,Krüger-Nationalpark=Kruger,Garden Route
+NA:Windhoek,Swakopmund
+TZ:Sansibar=Zanzibar,Daressalam=Dar es Salaam,Arusha,Serengeti
+KE:Nairobi,Mombasa,Diani Beach
+SN:Dakar
+GH:Accra
+US:New York=NYC=New York City,Los Angeles=LA,San Francisco,Las Vegas,Miami,Orlando,Chicago,Boston,Washington D.C.,San Diego,Seattle,Hawaii,Honolulu,Maui,New Orleans,Nashville,Austin,Dallas,Houston,Atlanta,Denver,Phoenix,Philadelphia,Portland,Key West,Tampa,Grand Canyon,Yosemite,Salt Lake City,Anchorage,Santa Monica
+CA:Toronto,Vancouver,Montreal=Montréal,Banff,Calgary,Québec=Quebec,Ottawa,Niagara-on-the-Lake=Niagara,Whistler
+MX:Cancún,Playa del Carmen,Tulum,Mexiko-Stadt=Mexico City,Cozumel,Puerto Vallarta,Cabo San Lucas,Oaxaca
+CU:Havanna=Habana=Havana,Varadero,Trinidad
+DO:Punta Cana,Santo Domingo,Puerto Plata
+JM:Montego Bay,Kingston,Negril
+BS:Nassau
+BB:Bridgetown
+AW:Aruba
+CW:Curaçao=Curacao,Willemstad
+GP:Guadeloupe
+MQ:Martinique
+CR:San José,Tamarindo,La Fortuna,Puerto Viejo
+PA:Panama-Stadt=Panama City,Bocas del Toro
+GT:Antigua Guatemala
+CO:Bogotá,Cartagena,Medellín,Santa Marta
+PE:Lima,Cusco,Machu Picchu
+EC:Quito,Galápagos
+BR:Rio de Janeiro,São Paulo,Salvador da Bahia,Florianópolis,Iguazú-Wasserfälle=Foz do Iguaçu
+AR:Buenos Aires,Ushuaia,Bariloche,Mendoza
+CL:Santiago de Chile,San Pedro de Atacama,Valparaíso
+BO:La Paz,Uyuni
+AU:Sydney,Melbourne,Brisbane,Perth,Cairns,Gold Coast,Byron Bay,Adelaide,Darwin
+NZ:Auckland,Queenstown,Wellington,Christchurch,Rotorua
+FJ:Nadi
+PF:Bora Bora,Tahiti`.trim().split('\n').flatMap(z=>{const[c,r]=z.split(':');const l=LAND.of(c);return r.split(',').map(x=>{const[n,...al]=x.split('=');return{n,l,c,k:[n,...al].map(norm),lk:norm(l)}})});
+function find(q){const s=norm(q.split(',')[0]);if(!s)return[];const R=o=>o.k.includes(s)?0:o.k.some(x=>x.startsWith(s))?1:o.k.some(x=>x.includes(' '+s))?2:s.length>2&&o.lk.startsWith(s)?3:9;return ORTE.map((o,i)=>[R(o),i,o]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,7).map(x=>x[2])}
+let opt=[],at=-1,look=0;
+const shut=()=>{look++;$('sug').hidden=true;$('place').setAttribute('aria-expanded','false');$('place').removeAttribute('aria-activedescendant');opt=[];at=-1};
+function show(l,note){opt=l;at=-1;const u=$('sug');u.replaceChildren(...l.map((o,i)=>{const e=document.createElement('li');e.id='s'+i;e.role='option';const b=document.createElement('b'),c=document.createElement('span');b.textContent=o.ask?'«'+o.ask+'» weltweit suchen':o.n;c.textContent=o.ask?'':o.l;e.append(b,c);e.onpointerdown=v=>v.preventDefault();e.onclick=()=>pick(i);return e}));if(note){const e=document.createElement('li');e.className='no';e.textContent=note;u.append(e)}u.hidden=!l.length&&!note;$('place').setAttribute('aria-expanded',!u.hidden);mark(l.length&&!l[0].ask?0:-1)}
+function mark(i){at=i;[...$('sug').children].forEach((e,j)=>e.setAttribute('aria-selected',j===i));if(i>=0){$('place').setAttribute('aria-activedescendant','s'+i);$('s'+i).scrollIntoView({block:'nearest'})}else $('place').removeAttribute('aria-activedescendant')}
+function suggest(){look++;const q=$('place').value.trim();if(q.length<2||q.includes(','))return shut();const l=find(q);show(l.some(o=>o.k.includes(norm(q)))?l:[...l,{ask:q}])}
+function pick(i){const o=opt[i];if(!o)return;if(o.ask)return ask(o.ask);cur.f.place=o.n+', '+o.l;cur.f.geo=o.lat!=null?{p:cur.f.place,lat:o.lat,lon:o.lon,cc:o.c}:null;$('place').value=cur.f.place;msg='';shut();save()}
+async function ask(q){const me=++look;show([],'Ort wird gesucht …');try{const l=(await geo(q,'',6)).map(x=>({n:x.n,l:x.l,c:x.cc,lat:x.lat,lon:x.lon,k:[]}));if(me!==look)return;show(l,l.length?'':'Kein Ort gefunden. Prüf die Schreibweise.')}
+ catch{if(me===look)show([],'Die Suche geht gerade nicht. Prüf deine Internetverbindung.')}}
+$('place').addEventListener('input',()=>{cur.f.place=$('place').value;msg='';save();suggest()});
+$('place').addEventListener('focus',suggest);$('place').addEventListener('blur',shut);
+$('place').addEventListener('keydown',e=>{const o=!$('sug').hidden&&opt.length;if(o&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();mark((at+(e.key==='ArrowDown'?1:-1)+opt.length)%opt.length)}else if(e.key==='Escape')shut();else if(e.key==='Enter'){e.preventDefault();if(o&&at>=0)pick(at);else if(o&&opt.length===1)pick(0);else if(!busy)weather()}});
+$('fetch').onclick=weather;
+// Erledigen oder zurückholen: Zeile fährt hinaus, dann wird gespeichert
+function finish(id,li){if(li.dataset.go)return;li.dataset.go=1;const t=cur,on=!t.ck[id],it=items.find(i=>i.id===id),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const set=(v)=>{if(v)t.ck[id]=1;else delete t.ck[id];if(cur.id===t.id)save();else{t.up=Date.now();t.dirty=true;trips[t.id]=t;local();flush()}};
+ li.classList.add('sl');li.firstElementChild.style.transform='translateX(-105%)';li.style.height=li.offsetHeight+'px';li.offsetHeight;
+ setTimeout(()=>{li.style.height='0px'},still?0:170);setTimeout(()=>{set(on);toast(it.name+(on?' ist erledigt':' ist wieder auf der Liste'),()=>{if(cur.id===t.id)set(!on)})},still?0:340)}
+$('list').addEventListener('change',e=>{const i=e.target.dataset.ck;if(i)finish(i,e.target.closest('li'))});
+let sw=null,noclick=0;
+$('list').addEventListener('pointerdown',e=>{const li=e.target.closest('li');if(!li||ed||e.button||!e.isPrimary||li.dataset.go)return;sw={li,x:e.clientX,y:e.clientY,id:e.pointerId,on:false,dx:0}});
+$('list').addEventListener('pointermove',e=>{if(!sw||e.pointerId!==sw.id)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;
+ if(!sw.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){sw=null;return}if(dx>-10||Math.abs(dx)<Math.abs(dy))return;sw.on=true;try{$('list').setPointerCapture(sw.id)}catch{}sw.li.classList.add('dr')}
+ sw.dx=Math.min(0,dx);sw.li.firstElementChild.style.transform=`translateX(${sw.dx}px)`;sw.li.classList.toggle('rdy',sw.dx<-80)});
+const swEnd=e=>{if(!sw||e.pointerId!==sw.id)return;const{li,on,dx}=sw;sw=null;if(!on)return;noclick=Date.now();li.classList.remove('dr');if(e.type==='pointerup'&&dx<-80)finish(li.dataset.li,li);else li.firstElementChild.style.transform=''};
+$('list').addEventListener('pointerup',swEnd);$('list').addEventListener('pointercancel',swEnd);
+$('list').addEventListener('click',e=>{if(Date.now()-noclick<350){e.preventDefault();e.stopImmediatePropagation()}},true);
+function put(id,to){$('move').hidden=true;const t=cur,it=items.find(i=>i.id===id);if(!it)return;const o=t.bag[id];t.bag[id]=to;save();toast(it.name+' ist jetzt '+INN[to],()=>{if(cur.id!==t.id)return;if(o)cur.bag[id]=o;else delete cur.bag[id];save()})}
+addEventListener('pointerdown',e=>{if(!e.target.closest?.('#move,.mv'))$('move').hidden=true});addEventListener('keydown',e=>{if(e.key==='Escape')$('move').hidden=true});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const{q,d,rm,mv,cat}=b.dataset;if(cat){shutc.has(cat)?shutc.delete(cat):shutc.add(cat);return draw()}
+ if(mv){const oth=cur.f.bags.filter(x=>x!==bag);if(oth.length===1)return put(mv,oth[0]);const it=items.find(i=>i.id===mv),m=$('move'),sp=document.createElement('span');sp.textContent=it.name+' in:';
+  m.replaceChildren(sp,...oth.map(x=>{const e=document.createElement('button');e.textContent=BN[x];e.onclick=()=>put(mv,x);return e}));$('toast').hidden=true;m.hidden=false;m.querySelector('button').focus()}
+ if(q){const it=items.find(i=>i.id===q);cur.q[q]=clamp(it.q+ +d,1,200);save()}
+ if(rm){const t=cur,it=items.find(i=>i.id===rm),own=t.own.find(i=>i.id===rm);if(own)t.own=t.own.filter(i=>i!==own);else t.rm[rm]=1;save();toast(it.name+' entfernt',()=>{if(cur.id!==t.id)return;if(own)cur.own.push(own);else delete cur.rm[rm];save()})}});
+$('edit').addEventListener('click',e=>{const b=e.target.closest('[data-dress],[data-evx]');if(!b)return;const{ev,dress,evx}=b.dataset;
+ if(dress){const o=cur.dress?.[ev];cur.dress={...cur.dress};if(o===dress)delete cur.dress[ev];else cur.dress[ev]=dress;save();if(o!==dress)toast(dress==='ja'?'Schickes Outfit ist auf der Liste':'Gut, dann ohne schöne Kleidung')}
+ if(evx){const t=cur,x=t.ev.find(i=>i.id===evx);t.ev=t.ev.filter(i=>i!==x);save();toast(x.t+' entfernt',()=>{if(cur.id===t.id){cur.ev.push(x);save()}})}});
+$('evl').addEventListener('change',e=>{const i=e.target.dataset.on;if(i){cur.evs={...cur.evs,[i]:e.target.checked};save()}});
+$('evf').onsubmit=e=>{e.preventDefault();const n=$('evt').value.trim(),d=$('evd').value||cur.f.from;if(!n)return $('evt').focus();if(d<cur.f.from||d>cur.f.to)return toast('Das Datum liegt nicht in dieser Reise');cur.ev=[...(cur.ev||[]),{id:'m'+Date.now().toString(36),t:n,s:d,e:d,h:''}];$('evt').value='';$('evd').value='';save()};
+$('icsb').onclick=()=>$('icsf').click();
+$('icsf').onchange=async()=>{const fs=[...$('icsf').files];$('icsf').value='';let l=[],bad=0;for(const x of fs){try{const t=x.size>2e7?'':await x.text();if(!/BEGIN:VCALENDAR/.test(t))bad++;else l=l.concat(ics(t))}catch{bad++}}
+ if(!l.length)return toast(bad?'Das ist keine Kalenderdatei (.ics)':'Keine aktuellen Termine in der Datei');const m=new Map(l.map(x=>[x.id,x]));cal={at:Date.now(),ev:[...m.values()]};let ok=true;try{localStorage.setItem('packcal',JSON.stringify(cal))}catch{ok=false}draw();toast(cal.ev.length+' Termine geladen'+(ok?'':', aber nur bis du die App schliesst'))};
+$('icsx').onclick=()=>{const o=cal;cal=null;try{localStorage.removeItem('packcal')}catch{}draw();toast('Kalender entfernt',()=>{cal=o;try{localStorage.setItem('packcal',JSON.stringify(cal))}catch{}draw()})};
+$('add').onsubmit=e=>{e.preventDefault();const n=$('own').value.trim();if(!n)return;const id='o'+Date.now().toString(36);cur.own.push({id,name:n,c:$('owncat').value});cur.bag[id]=bag;$('own').value='';save()};
+$('owncat').innerHTML=CATS.slice(0,12).map(c=>`<option${c==='Eigenes'?' selected':''}>${c}</option>`).join('');
+$('bags').onclick=e=>{const b=e.target.closest('button');if(b){bag=b.dataset.bag;draw()}};
+const setTab=t=>{tab=t;$('move').hidden=true;draw();if(scrollY>$('top').offsetHeight)scrollTo(0,$('top').offsetHeight)};$('t-plan').onclick=()=>setTab('plan');$('t-pack').onclick=()=>setTab('pack');$('topack').onclick=()=>{setTab('pack');scrollTo(0,0)};
+$('editb').onclick=()=>{ed=!ed;$('move').hidden=true;draw()};
+$('open').onclick=()=>{onlyOpen=!onlyOpen;ed=false;$('move').hidden=true;draw()};
+$('new').onclick=()=>{const l=Object.values(trips).sort((a,b)=>b.up-a.up)[0],t=fresh();if(l){for(const k of['sex','bh','per','last','cyc','plen','prod','bags'])t.f[k]=JSON.parse(JSON.stringify(l.f[k]));t.f.need=[...l.f.need.filter(x=>!EXTRA.includes(x)||x==='pille'),...WD[t.f.who]]}cur=t;bag='k';onlyOpen=ed=false;tab='plan';shutc.clear();go('edit');$('place').focus({preventScroll:true})};
+$('back').onclick=()=>{flush();go('home')};
+async function drop(id){gone[id]=1;delete trips[id];if(cur.id===id)cur=fresh();local();try{await col?.doc(id).delete()}catch{toast('Konnte nicht überall gelöscht werden')}}
+let arm;const off=()=>{arm=0;$('del').textContent='Löschen'};
+$('del').onclick=()=>{if(!arm){arm=setTimeout(off,4000);$('del').textContent='Wirklich löschen?';return}clearTimeout(arm);off();drop(cur.id);go('home');toast('Reise gelöscht')};
+$('home').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{go:g,x}=b.dataset;if(g&&trips[g]){cur=trips[g];bag='k';onlyOpen=ed=false;tab=Object.keys(cur.ck).length||cur.w.kind!=='start'?'pack':'plan';shutc.clear();local();go('edit')}
+ if(x){if(armId!==x){armId=x;home();setTimeout(()=>{if(armId===x){armId='';if(view==='home')home()}},4000)}else{armId='';drop(x);home();toast('Reise gelöscht')}}};
+$('reset').onclick=()=>{const id=cur.id,o=JSON.stringify([cur.ck,cur.rm,cur.q]);cur.ck={};cur.rm={};cur.q={};save();toast('Häkchen und Änderungen zurückgesetzt',()=>{if(cur.id!==id)return;[cur.ck,cur.rm,cur.q]=JSON.parse(o);save()})};
+$('copy').onclick=async()=>{const s='Packliste '+name(cur)+'\n'+cur.f.bags.map(g=>'\n=== '+BN[g]+' ===\n'+CATS.map(c=>{const l=items.filter(i=>i.c===c&&i.bag===g);return l.length?'\n'+c+'\n'+l.map(i=>(cur.ck[i.id]?'[x] ':'[ ] ')+(i.q>1?i.q+' ':'')+i.name).join('\n'):''}).filter(Boolean).join('\n')).join('\n');try{await navigator.clipboard.writeText(s);toast('Liste kopiert')}catch{toast('Kopieren hat nicht geklappt')}};
+
+function start(d){
+ try{const l=JSON.parse(localStorage.getItem('pack')||'null');if(l?.trips){trips=l.trips;Object.values(trips).forEach(mig);cur=trips[l.cur]||Object.values(trips)[0]||cur}}catch{}
+ if(d?.cur?.f){cur=mig(d.cur);if(cur.up)trips[cur.id]=cur}
+ if(!window.claude?.use)ready=true;else{cloud().then(()=>{if(!col){ready=true;if(view==='home')home()}});setTimeout(()=>{if(!ready){ready=true;if(view==='home')home()}},10000)}
+ route(location.hash==='#reise'&&(cur.up||d?.cur)?'edit':'home');
+}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({cur:JSON.parse(JSON.stringify(cur))}));
+if(hot?.ready)hot.ready(start);else start(hot?.data??{});
+}
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{});
+</script>
+</body>
+</html>
