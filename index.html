@@ -197,7 +197,7 @@ function bagOf(t,i){const B=t.f.bags,h=x=>B.includes(x),m=t.bag?.[i.id];if(m&&h(
 const BN={k:'Koffer',t:'Tasche',r:'Rucksack'},INTO={k:'in den Koffer',t:'in die Tasche',r:'in den Rucksack'},INN={k:'im Koffer',t:'in der Tasche',r:'im Rucksack'};let bag='k';
 
 /* ---------- Kalender und Feiertage ---------- */
-let cal=null;try{cal=JSON.parse(localStorage.getItem('packcal')||'null')}catch{}
+const HANDY=window.Handy||null;let cal=null;if(!HANDY)try{cal=JSON.parse(localStorage.getItem('packcal')||'null')}catch{}
 const tag=n=>new Date(n*864e5).toISOString().slice(0,10),utc=(y,m,d)=>Date.UTC(y,m-1,d)/864e5,wd=n=>(n+3)%7; // 0 = Montag
 const REGEL=[
  {r:/hochzeit|heirat|trauung|wedding|polterabend/i,ask:1,it:[[10,'Geschenk']]},{r:/taufe|konfirmation|kommunion|firmung|jubiläum|abschlussfeier|diplomfeier|\bgala\b/i,ask:1,it:[[10,'Geschenk']]},
@@ -249,11 +249,11 @@ function occ(ev,a,b){
  return null}
 function planOf(t){
  const f=t.f,a=num(f.from),b=num(f.to),out={list:[],acts:new Set(),ask:[],yes:[],it:[]};if(!(b>=a)||b-a>400)return out;
- const hol=feiertage(a,b,f),seen=new Set(),ev=[...(t.ev||[]),...(cal?.ev||[])];
+ const hol=feiertage(a,b,f),seen=new Set(),ids=new Set(),ev=[...(t.ev||[]),...(cal?.ev||[])];
  for(const h of hol)out.list.push({...h,on:1,ask:1,it:h.gift&&f.who!=='allein'?[[10,'Geschenke']]:[]});
- for(const x of ev){const o=occ(x,a,b);if(o==null)continue;const k=x.t.toLowerCase()+o;if(seen.has(k))continue;seen.add(k);
+ for(const x of ev){const o=occ(x,a,b);if(o==null||ids.has(x.id))continue;const k=x.t.toLowerCase()+o;if(seen.has(k))continue;seen.add(k);ids.add(x.id);
   if(hol.some(h=>h.s<=o&&h.e>=o)&&/^(weihnacht(en|stag)|heiligabend|heiliger abend|stephanstag|silvester|neujahr|ostern|ostersonntag|ostermontag|karfreitag|auffahrt|pfingst|christi himmelfahrt|tag der arbeit|bundesfeier|nationalfeiertag|1\. weihnachtstag|2\. weihnachtstag)/i.test(x.t)&&!/essen|feier\b|mit |bei /i.test(x.t))continue;
-  const R=REGEL.filter(q=>q.r.test(x.t)&&!q.no?.test(x.t)),reg=/DAILY|WEEKLY/.test(x.r?.f||''),man=x.id[0]==='m';
+  const R=REGEL.filter(q=>q.r.test(x.t)&&!q.no?.test(x.t)),reg=!!x.reg||/DAILY|WEEKLY/.test(x.r?.f||''),man=x.id[0]==='m';
   out.list.push({id:x.id,t:x.t,s:o,e:o+num(x.e)-num(x.s),h:x.h,man,reg,on:t.evs?.[x.id]??!reg,eff:R.length>0,ask:R.some(q=>q.ask),act:R.map(q=>q.act).filter(Boolean),it:R.flatMap(q=>q.it||[])})}
  out.list.sort((x,y)=>x.s-y.s);
  for(const x of out.list)if(x.on){(x.act||[]).forEach(q=>(f.off||[]).includes(q)||out.acts.add(q));out.it.push(...x.it.map(q=>[...q,x.t]));if(x.ask){const d=t.dress?.[x.id];if(d==='ja')out.yes.push(x);else if(!d)out.ask.push(x)}}
@@ -265,7 +265,7 @@ function drawCal(PL){
  $('evl').innerHTML=qs.map(x=>frage(x,'f',cur.dress?.[x.id])).join('')+(ev.length?`<h3 style="margin-top:14px">Deine Termine in dieser Zeit</h3>`+ev.slice(0,40).map(x=>`<div class="ev"><label><input type="checkbox" id="o-${esc(x.id)}" data-on="${esc(x.id)}"${x.on?' checked':''}><span><b>${esc(x.t)}</b><small>${esc(span(x))}${x.h?', '+esc(x.h)+' Uhr':''}${x.reg?', regelmässig':''}${x.on&&act(x)?'. Dazu gepackt: '+esc(act(x)):''}</small></span></label>${x.man?`<button type="button" data-evx="${esc(x.id)}" aria-label="${esc(x.t)} entfernen">×</button>`:''}</div>`).join('')+(ev.length>40?`<p class="mut">und ${ev.length-40} weitere</p>`:''):qs.length?'':'<p class="mut">Keine Feiertage oder Termine in dieser Zeit.</p>');
  $('askp').innerHTML=PL.ask.map(x=>frage(x,'p')).join('');
  $('s-cal').textContent=[...L.filter(x=>x.hol).map(x=>x.t),ev.length?ev.length+(ev.length===1?' Termin':' Termine'):''].filter(Boolean).join(', ')||'Nichts in dieser Zeit';
- $('cali').textContent=cal?cal.ev.length+' Termine geladen am '+new Date(cal.at).toLocaleDateString('de-CH')+'. Neue Termine siehst du erst, wenn du die Datei neu lädst.':'Lade deinen Kalender einmal als Datei, dann prüft die App jede Reise. Die Termine bleiben auf diesem Gerät.';$('icsx').hidden=!cal;
+ if(HANDY){$('cali').textContent=cal?'Verbunden. Die App liest deine Termine bei jedem Öffnen neu. Sie bleiben auf diesem Handy.':'Erlaube den Zugriff, dann prüft die App jede Reise mit deinen Terminen. Sie bleiben auf diesem Handy.';$('icsb').hidden=!!cal}else $('cali').textContent=cal?cal.ev.length+' Termine geladen am '+new Date(cal.at).toLocaleDateString('de-CH')+'. Neue Termine siehst du erst, wenn du die Datei neu lädst.':'Lade deinen Kalender einmal als Datei, dann prüft die App jede Reise. Die Termine bleiben auf diesem Gerät.';$('icsx').hidden=!cal;
  $('evd').min=cur.f.from;$('evd').max=cur.f.to}
 
 /* ---------- Regeln ---------- */
@@ -660,10 +660,13 @@ $('edit').addEventListener('click',e=>{const b=e.target.closest('[data-dress],[d
  if(evx){const t=cur,x=t.ev.find(i=>i.id===evx);t.ev=t.ev.filter(i=>i!==x);save();toast(x.t+' entfernt',()=>{if(cur.id===t.id){cur.ev.push(x);save()}})}});
 $('evl').addEventListener('change',e=>{const i=e.target.dataset.on;if(i){cur.evs={...cur.evs,[i]:e.target.checked};save()}});
 $('evf').onsubmit=e=>{e.preventDefault();const n=$('evt').value.trim(),d=$('evd').value||cur.f.from;if(!n)return $('evt').focus();if(d<cur.f.from||d>cur.f.to)return toast('Das Datum liegt nicht in dieser Reise');cur.ev=[...(cur.ev||[]),{id:'m'+Date.now().toString(36),t:n,s:d,e:d,h:''}];$('evt').value='';$('evd').value='';save()};
-$('icsb').onclick=()=>$('icsf').click();
+$('icsb').onclick=()=>HANDY?HANDY.kalender(true):$('icsf').click();
+if(HANDY){$('icsb').textContent='Handy-Kalender verbinden';$('icsx').textContent='Verbindung trennen';$('cali').parentNode.querySelector('h3').textContent='Dein Handy-Kalender';
+ window.kalenderDa=j=>{if(j.fehler)return toast(j.fehler==='nein'?'Kein Zugriff. Erlaube «Kalender» in den App-Einstellungen von Android':'Der Kalender konnte nicht gelesen werden');const neu=!cal;cal={at:Date.now(),ev:j.ev};draw();if(neu&&view==='edit')toast('Kalender verbunden')};
+ window.zurueck=()=>{if(view!=='edit')return false;if(!$('move').hidden)$('move').hidden=true;else if(onlyOpen)$('open').click();else $('back').click();return true}}
 $('icsf').onchange=async()=>{const fs=[...$('icsf').files];$('icsf').value='';let l=[],bad=0;for(const x of fs){try{const t=x.size>2e7?'':await x.text();if(!/BEGIN:VCALENDAR/.test(t))bad++;else l=l.concat(ics(t))}catch{bad++}}
  if(!l.length)return toast(bad?'Das ist keine Kalenderdatei (.ics)':'Keine aktuellen Termine in der Datei');const m=new Map(l.map(x=>[x.id,x]));cal={at:Date.now(),ev:[...m.values()]};let ok=true;try{localStorage.setItem('packcal',JSON.stringify(cal))}catch{ok=false}draw();toast(cal.ev.length+' Termine geladen'+(ok?'':', aber nur bis du die App schliesst'))};
-$('icsx').onclick=()=>{const o=cal;cal=null;try{localStorage.removeItem('packcal')}catch{}draw();toast('Kalender entfernt',()=>{cal=o;try{localStorage.setItem('packcal',JSON.stringify(cal))}catch{}draw()})};
+$('icsx').onclick=()=>{if(HANDY){HANDY.trennen();cal=null;draw();return toast('Verbindung getrennt')}const o=cal;cal=null;try{localStorage.removeItem('packcal')}catch{}draw();toast('Kalender entfernt',()=>{cal=o;try{localStorage.setItem('packcal',JSON.stringify(cal))}catch{}draw()})};
 $('add').onsubmit=e=>{e.preventDefault();const n=$('own').value.trim();if(!n)return;const id='o'+Date.now().toString(36);cur.own.push({id,name:n,c:$('owncat').value});cur.bag[id]=bag;$('own').value='';save()};
 $('owncat').innerHTML=CATS.slice(0,12).map(c=>`<option${c==='Eigenes'?' selected':''}>${c}</option>`).join('');
 $('bags').onclick=e=>{const b=e.target.closest('button');if(b){bag=b.dataset.bag;draw()}};
@@ -678,7 +681,7 @@ $('del').onclick=()=>{if(!arm){arm=setTimeout(off,4000);$('del').textContent='Wi
 $('home').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{go:g,x}=b.dataset;if(g&&trips[g]){cur=trips[g];bag='k';onlyOpen=ed=false;tab=Object.keys(cur.ck).length||cur.w.kind!=='start'?'pack':'plan';shutc.clear();local();go('edit')}
  if(x){if(armId!==x){armId=x;home();setTimeout(()=>{if(armId===x){armId='';if(view==='home')home()}},4000)}else{armId='';drop(x);home();toast('Reise gelöscht')}}};
 $('reset').onclick=()=>{const id=cur.id,o=JSON.stringify([cur.ck,cur.rm,cur.q]);cur.ck={};cur.rm={};cur.q={};save();toast('Häkchen und Änderungen zurückgesetzt',()=>{if(cur.id!==id)return;[cur.ck,cur.rm,cur.q]=JSON.parse(o);save()})};
-$('copy').onclick=async()=>{const s='Packliste '+name(cur)+'\n'+cur.f.bags.map(g=>'\n=== '+BN[g]+' ===\n'+CATS.map(c=>{const l=items.filter(i=>i.c===c&&i.bag===g);return l.length?'\n'+c+'\n'+l.map(i=>(cur.ck[i.id]?'[x] ':'[ ] ')+(i.q>1?i.q+' ':'')+i.name).join('\n'):''}).filter(Boolean).join('\n')).join('\n');try{await navigator.clipboard.writeText(s);toast('Liste kopiert')}catch{toast('Kopieren hat nicht geklappt')}};
+$('copy').onclick=async()=>{const s='Packliste '+name(cur)+'\n'+cur.f.bags.map(g=>'\n=== '+BN[g]+' ===\n'+CATS.map(c=>{const l=items.filter(i=>i.c===c&&i.bag===g);return l.length?'\n'+c+'\n'+l.map(i=>(cur.ck[i.id]?'[x] ':'[ ] ')+(i.q>1?i.q+' ':'')+i.name).join('\n'):''}).filter(Boolean).join('\n')).join('\n');try{if(HANDY)HANDY.kopieren(s);else await navigator.clipboard.writeText(s);toast('Liste kopiert')}catch{toast('Kopieren hat nicht geklappt')}};
 
 function start(d){
  try{const l=JSON.parse(localStorage.getItem('pack')||'null');if(l?.trips){trips=l.trips;Object.values(trips).forEach(mig);cur=trips[l.cur]||Object.values(trips)[0]||cur}}catch{}
@@ -689,7 +692,7 @@ function start(d){
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({cur:JSON.parse(JSON.stringify(cur))}));
 if(hot?.ready)hot.ready(start);else start(hot?.data??{});
 }
-if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{});
+window.Handy?.kalender(false);if(!window.Handy&&'serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{});
 </script>
 </body>
 </html>
